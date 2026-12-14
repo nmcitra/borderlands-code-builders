@@ -1,0 +1,20 @@
+name: "Request a Topic or Ask a Beginner Question"
+description: "Vote for something you want demonstrated live at an upcoming meetup."
+title: "[Topic Request] "
+labels: ["topic-request"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: "What would you love to see someone demonstrate step by step?"
+      placeholder: "e.g., How do I connect an AI coding tool to a database safely without leaking passwords?"
+    validations:
+      required: true
+  - type: dropdown
+    id: background
+    attributes:
+      label: "Your current comfort level"
+      options:
+        - "Brand new — never built software yet"
+        - "Some scripting or web building"
+        - "Working software developer / engineer"

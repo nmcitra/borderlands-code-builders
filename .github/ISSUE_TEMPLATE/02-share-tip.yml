@@ -1,0 +1,30 @@
+name: "Share a Written Tip or How-To"
+description: "Contribute a quick recipe, prompt pattern, or setup fix (zero git setup required)."
+title: "[Tip] "
+labels: ["community-tip"]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: "AI Tool(s)"
+      placeholder: "e.g., Any AI Tool, Claude Code, Cursor, ChatGPT, Local Ollama..."
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: "Skill Level"
+      options:
+        - "Beginner"
+        - "Intermediate"
+        - "Advanced"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "The Tip / Step-by-Step How-To"
+      description: "Make sure zero private API keys or confidential employer snippets are included."
+      placeholder: "1. What problem you hit\n2. Exact steps or prompt setup that solved it\n3. Anything to watch out for"
+    validations:
+      required: true

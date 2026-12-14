@@ -1,0 +1,48 @@
+name: "Propose a 5–15 Minute Demo or Walkthrough"
+description: "Show a real workflow, project, tool comparison, or mistake you fixed (no slide deck required)."
+title: "[Demo] "
+labels: ["demo-proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We prefer unpolished, honest walkthroughs over rehearsed pitches. Five to fifteen minutes is ideal.
+  - type: input
+    id: topic
+    attributes:
+      label: "What would you like to show?"
+      placeholder: "e.g., Building a local business inventory tool in Cursor, or running Qwen offline on a MacBook"
+    validations:
+      required: true
+  - type: input
+    id: tools
+    attributes:
+      label: "Which AI tool(s) are involved?"
+      placeholder: "e.g., Claude Code, ChatGPT, Cursor, Antigravity, Codex, Ollama, Bolt..."
+    validations:
+      required: true
+  - type: dropdown
+    id: audience
+    attributes:
+      label: "Best audience fit"
+      options:
+        - "Complete Beginners & Up"
+        - "Everyday Builders (Intermediate)"
+        - "Advanced / Deep Dive"
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: "Preferred format"
+      options:
+        - "In-person at NMSU (Las Cruces)"
+        - "Virtual screen-share call"
+        - "Short async video drop in ChileSec Slack"
+    validations:
+      required: true
+  - type: textarea
+    id: takeaway
+    attributes:
+      label: "One practical takeaway people will leave with"
+      placeholder: "What worked, what broke, or what shortcut saved you hours?"

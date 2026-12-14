@@ -1,11 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "site",
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
     {
       "source": "/assets/:path*",
-      "destination": "https://raw.githubusercontent.com/nmcitra/borderlands-code-builders/main/assets/:path*"
+      "destination": "https://raw.githubusercontent.com/nmcitra/borderlands-code-builders/main/site/assets/:path*"
     }
   ],
   "headers": [
