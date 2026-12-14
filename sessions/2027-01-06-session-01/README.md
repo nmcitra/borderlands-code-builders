@@ -7,10 +7,17 @@
 
 ## Session Format (4:00 – 6:00 PM)
 
-1. **Welcome & Quick Room Check (10 min):** Who is brand new, what tools people brought, and what questions people want answered before 6 PM.
-2. **Tips, Tricks & Side-by-Side Tool Walkthroughs (45 min):** Real tasks solved live across Claude Code, ChatGPT/Codex, Manus, Cursor, Antigravity, and local open models.
-3. **What Broke & Safe Building Habits (20 min):** Common AI mistakes and practical NMCITRA habits for protecting API keys, data, and production code.
-4. **Beginner Corner & Open Build Tables (45 min):** Hands-on help setting up your first project or debugging whatever you are currently building.
+| Time | Duration | Segment | Notes |
+| :--- | :--- | :--- | :--- |
+| **4:00 – 4:30 PM** | 30 min | **Arrival & Networking** | Settle in, meet fellow builders, get connected to Wi-Fi, and grab a seat |
+| **4:30 – 4:35 PM** | 5 min | **Kickoff** | Welcome, ground rules, and quick intro to tonight's demos |
+| **4:35 – 4:50 PM** | 15 min | **Demo #1** | Live walkthrough (`TBD` — [propose a demo ↗](https://github.com/nmcitra/borderlands-code-builders/issues/new?template=01-propose-demo.yml)) |
+| **4:50 – 5:00 PM** | 10 min | **Q&A (Demo #1)** | Questions, tips, and what worked or broke |
+| **5:00 – 5:10 PM** | 10 min | **Demo #2** | Live walkthrough (`TBD` — [propose a demo ↗](https://github.com/nmcitra/borderlands-code-builders/issues/new?template=01-propose-demo.yml)) |
+| **5:10 – 5:15 PM** | 5 min | **Q&A (Demo #2)** | Quick questions and takeaways |
+| **5:15 – 5:25 PM** | 10 min | **Networking Break** | Stretch, trade tools, and connect around the room |
+| **5:25 – 5:40 PM** | 15 min | **Demo #3** | Live walkthrough (`TBD` — [propose a demo ↗](https://github.com/nmcitra/borderlands-code-builders/issues/new?template=01-propose-demo.yml)) |
+| **5:40 – 6:00 PM** | 20 min | **Open Discussion, Feedback & Close** | Q&A, topic ideas for next session, local chat invite, and wrap-up |
 
 ## Best Ways to Prepare (All Optional)
 

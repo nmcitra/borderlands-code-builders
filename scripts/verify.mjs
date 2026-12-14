@@ -26,6 +26,8 @@ const requiredFiles = [
   ".github/ISSUE_TEMPLATE/05-share-resource.yml",
   ".github/ISSUE_TEMPLATE/config.yml",
   ".github/PULL_REQUEST_TEMPLATE.md",
+  "sessions/README.md",
+  "sessions/_template/README.md",
   "sessions/2027-01-06-session-01/README.md",
   "tips-and-howtos/README.md",
   "tips-and-howtos/safe-ai-coding-checklist.md",
@@ -276,9 +278,13 @@ const tipsReadme = fs.readFileSync(path.join(root, "tips-and-howtos/README.md"),
 if (!tipsReadme.includes("<!-- AUTO:TIPS-INDEX -->")) {
   fail("tips-and-howtos/README.md missing <!-- AUTO:TIPS-INDEX --> marker");
 }
+const sessionTemplate = fs.readFileSync(path.join(root, "sessions/_template/README.md"), "utf8");
 for (const marker of ["<!-- AUTO:PRE-MEETUP -->", "<!-- AUTO:DEMO-SIGNUPS -->", "<!-- AUTO:POST-MEETUP -->"]) {
   if (!sessionDoc.includes(marker)) {
     fail(`sessions/2027-01-06-session-01/README.md missing ${marker} marker`);
+  }
+  if (!sessionTemplate.includes(marker)) {
+    fail(`sessions/_template/README.md missing ${marker} marker`);
   }
 }
 
