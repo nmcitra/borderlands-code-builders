@@ -213,6 +213,7 @@ button:focus-visible {
   font-family: var(--font-mono);
   font-size: 0.77rem;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
   transition: border-color 0.15s, color 0.15s;
 }
@@ -232,6 +233,7 @@ button:focus-visible {
   border-radius: 10px;
   font-weight: 700;
   font-size: 0.95rem;
+  white-space: nowrap;
   cursor: pointer;
   border: 1px solid transparent;
   transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
@@ -360,7 +362,12 @@ section {
   align-items: center;
 }
 
+.event-showcase > * {
+  min-width: 0;
+}
+
 .event-poster {
+  width: 100%;
   border-radius: 12px;
   border: 1px solid var(--border);
 }
@@ -786,6 +793,42 @@ section {
 }
 
 @media (max-width: 600px) {
+  .container {
+    padding: 0 20px;
+  }
+  .nav-inner {
+    gap: 10px;
+  }
+  .brand {
+    font-size: 0.92rem;
+    gap: 9px;
+    min-width: 0;
+  }
+  .brand-symbol {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+  }
+  .nav-actions {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .lang-toggle {
+    padding: 6px 9px;
+    font-size: 0.72rem;
+  }
+  .btn-sm {
+    padding: 8px 12px;
+    font-size: 0.82rem;
+  }
+  .event-showcase,
+  .compact-community-bar,
+  .about-box {
+    padding: 22px;
+  }
+  .event-poster {
+    max-width: 100%;
+  }
   section {
     padding: 68px 0;
   }
