@@ -1,7 +1,7 @@
 # Session #01 — Build Real Projects with Any AI Tool
 
 - **Date & Time:** Wednesday, January 6, 2027 · 4:00 PM – 6:00 PM MST
-- **Location:** NMSU Main Campus, Hardman & Jacobs Undergraduate Learning Center (2902 McFie Circle), **Room 206**, Las Cruces, NM 88003
+- **Location:** NMSU Main Campus, Hardman & Jacobs Undergraduate Learning Center (2902 McFie Circle), **Room 206**, Las Cruces, NM 88003 *(Parking is free after 4:30 PM)*
 - **Host:** [NMCITRA.org](https://nmcitra.org) *(501(c)(3) Nonprofit)*
 - **RSVP:** **[lu.ma/pgav3n52](https://lu.ma/pgav3n52)** *(Free & open to all)*
 
