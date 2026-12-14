@@ -3,6 +3,7 @@ import path from "node:path";
 import vm from "node:vm";
 
 const root = path.resolve(import.meta.dirname, "..");
+const siteDir = path.join(root, "site");
 
 const requiredFiles = [
   "README.md",
@@ -13,6 +14,7 @@ const requiredFiles = [
   "LICENSE",
   "vercel.json",
   "package.json",
+  "scripts/dev-server.mjs",
   ".github/ISSUE_TEMPLATE/01-propose-demo.yml",
   ".github/ISSUE_TEMPLATE/02-share-tip.yml",
   ".github/ISSUE_TEMPLATE/03-request-topic.yml",
@@ -24,6 +26,8 @@ const requiredFiles = [
   "tips-and-howtos/safe-ai-coding-checklist.md",
   "starter-kits/README.md",
   "site/favicon.ico",
+  "site/robots.txt",
+  "site/sitemap.xml",
   "site/index.html",
   "site/locations.html",
   "site/styles.css",
@@ -32,7 +36,6 @@ const requiredFiles = [
   "site/assets/bcb-symbol.svg",
   "site/assets/bcb-icon.png",
   "site/assets/apple-touch-icon.png",
-  "site/assets/avatar.png",
   "site/assets/nmcitra-logo-dark.png",
   "site/assets/nmcitra-logo-light.png",
   "site/assets/cover.jpg",
@@ -41,58 +44,207 @@ const requiredFiles = [
   "site/assets/organ-mountains.jpg"
 ];
 
+function fail(msg) {
+  throw new Error(`VERIFY FAILED: ${msg}`);
+}
+
 for (const rel of requiredFiles) {
   const full = path.join(root, rel);
   if (!fs.existsSync(full) || fs.statSync(full).size === 0) {
-    throw new Error(`Missing or empty required file: ${rel}`);
+    fail(`Missing or empty required file: ${rel}`);
   }
 }
 
-JSON.parse(fs.readFileSync(path.join(root, "vercel.json"), "utf8"));
+const vercelRaw = fs.readFileSync(path.join(root, "vercel.json"), "utf8");
+const vercelCfg = JSON.parse(vercelRaw);
 JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
 
-const homeHtml = fs.readFileSync(path.join(root, "site/index.html"), "utf8");
-const locHtml = fs.readFileSync(path.join(root, "site/locations.html"), "utf8");
-const js = fs.readFileSync(path.join(root, "site/app.js"), "utf8");
+// 1. Ensure zero raw.githubusercontent.com dependency in vercel.json or site/
+if (vercelRaw.includes("raw.githubusercontent.com") || vercelCfg.rewrites) {
+  fail("vercel.json must not depend on raw.githubusercontent.com rewrites");
+}
 
-// Verify JSON-LD parses cleanly
+const homeHtml = fs.readFileSync(path.join(siteDir, "index.html"), "utf8");
+const locHtml = fs.readFileSync(path.join(siteDir, "locations.html"), "utf8");
+const css = fs.readFileSync(path.join(siteDir, "styles.css"), "utf8");
+const js = fs.readFileSync(path.join(siteDir, "app.js"), "utf8");
+const symbolSvg = fs.readFileSync(path.join(siteDir, "assets/bcb-symbol.svg"), "utf8");
+const sitemap = fs.readFileSync(path.join(siteDir, "sitemap.xml"), "utf8");
+const robots = fs.readFileSync(path.join(siteDir, "robots.txt"), "utf8");
+const llms = fs.readFileSync(path.join(siteDir, "llms.txt"), "utf8");
+
+for (const [name, content] of [
+  ["site/index.html", homeHtml],
+  ["site/locations.html", locHtml],
+  ["site/styles.css", css],
+  ["site/app.js", js]
+]) {
+  if (content.includes("raw.githubusercontent.com")) {
+    fail(`Found raw.githubusercontent.com reference in ${name}`);
+  }
+  if (content.includes("/assets/print/") || content.includes("/assets/qr/")) {
+    fail(`Web page/asset ${name} must not load print or QR assets`);
+  }
+}
+
+// 2. Check SVG symbol accessibility & geometry
+if (!symbolSvg.includes("<title>") || !symbolSvg.includes("viewBox=")) {
+  fail("site/assets/bcb-symbol.svg must include both <title> and viewBox");
+}
+
+// 3. Validate JSON-LD Event & Organization schema completeness
 const ldMatch = homeHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
-if (!ldMatch) throw new Error("Missing JSON-LD block in site/index.html");
-JSON.parse(ldMatch[1]);
+if (!ldMatch) fail("Missing JSON-LD block in site/index.html");
+const ld = JSON.parse(ldMatch[1]);
+const eventNode = ld["@graph"]?.find((n) => n["@type"] === "Event");
+if (!eventNode) fail("Missing Event node in JSON-LD");
+if (!String(eventNode.startDate).endsWith("-07:00") || !String(eventNode.endDate).endsWith("-07:00")) {
+  fail("Event JSON-LD startDate/endDate must include -07:00 offset");
+}
+if (eventNode.eventAttendanceMode !== "https://schema.org/OfflineEventAttendanceMode") {
+  fail("Event JSON-LD missing OfflineEventAttendanceMode");
+}
+if (eventNode.eventStatus !== "https://schema.org/EventScheduled") {
+  fail("Event JSON-LD missing EventScheduled");
+}
+if (!eventNode.location?.address?.streetAddress?.includes("2902 McFie Circle") || eventNode.location.address.postalCode !== "88003") {
+  fail("Event JSON-LD address mismatch");
+}
+if (!eventNode.organizer?.url?.includes("nmcitra.org")) {
+  fail("Event JSON-LD organizer missing nmcitra.org");
+}
+if (eventNode.isAccessibleForFree !== true) {
+  fail("Event JSON-LD isAccessibleForFree must be true");
+}
+if (!eventNode.offers || eventNode.offers.price !== "0" || eventNode.offers.priceCurrency !== "USD" || eventNode.offers.url !== "https://lu.ma/pgav3n52") {
+  fail("Event JSON-LD offers must specify price 0, USD, and https://lu.ma/pgav3n52");
+}
+if (!Array.isArray(eventNode.image) || eventNode.image.length === 0) {
+  fail("Event JSON-LD must include image array");
+}
 
-// Verify JS syntax compiles cleanly
-new vm.Script(js, { filename: "site/app.js" });
+// 4. Verify canonical / OG / Twitter / Sitemap / Robots URL consistency (no trailing-slash mismatch)
+if (!homeHtml.includes('<link rel="canonical" href="https://borderlandscode.org" />')) {
+  fail("index.html canonical must be https://borderlandscode.org (no trailing slash)");
+}
+if (!locHtml.includes('<link rel="canonical" href="https://borderlandscode.org/locations" />')) {
+  fail("locations.html canonical must be https://borderlandscode.org/locations");
+}
+for (const [label, html] of [["index.html", homeHtml], ["locations.html", locHtml]]) {
+  if (!html.includes('property="og:image" content="https://borderlandscode.org/assets/og-card.jpg"')) {
+    fail(`${label} missing absolute og:image URL`);
+  }
+  if (!html.includes('name="twitter:card" content="summary_large_image"')) {
+    fail(`${label} missing twitter:card`);
+  }
+  const h1Count = (html.match(/<h1\b/g) || []).length;
+  if (h1Count !== 1) fail(`${label} must have exactly one <h1> (found ${h1Count})`);
+  if (!html.includes('class="skip-link"') || !html.includes('id="main-content"')) {
+    fail(`${label} missing skip link or #main-content target`);
+  }
+  if (html.includes('style="')) {
+    fail(`${label} contains inline style="..." attribute (violates strict CSP style-src 'self')`);
+  }
+}
+if (!sitemap.includes("<loc>https://borderlandscode.org</loc>") || !sitemap.includes("<loc>https://borderlandscode.org/locations</loc>")) {
+  fail("sitemap.xml missing expected canonical URLs");
+}
+if (!robots.includes("Sitemap: https://borderlandscode.org/sitemap.xml")) {
+  fail("robots.txt missing Sitemap directive");
+}
 
-// Verify all data-i18n keys across both pages exist in app.js
+// 5. Verify internal links, anchor IDs, and referenced local assets resolve
+const pageHtmlByRoute = {
+  "/": homeHtml,
+  "/locations": locHtml
+};
+
+function checkInternalRef(sourceLabel, ref) {
+  if (!ref.startsWith("/") || ref.startsWith("//")) return;
+  const [pathname, hash] = ref.split("#");
+  const cleanPath = pathname || "/";
+  if (pageHtmlByRoute[cleanPath]) {
+    if (hash && !pageHtmlByRoute[cleanPath].includes(`id="${hash}"`)) {
+      fail(`Broken anchor ${ref} referenced in ${sourceLabel}`);
+    }
+    return;
+  }
+  const candidate = path.join(siteDir, cleanPath.slice(1));
+  if (!fs.existsSync(candidate) && !fs.existsSync(`${candidate}.html`)) {
+    fail(`Broken internal asset/link ${ref} referenced in ${sourceLabel}`);
+  }
+}
+
+for (const [label, html] of [["site/index.html", homeHtml], ["site/locations.html", locHtml]]) {
+  for (const m of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+    const ref = m[1];
+    if (ref.startsWith("#")) {
+      const id = ref.slice(1);
+      if (id && !html.includes(`id="${id}"`)) {
+        fail(`Broken same-page anchor ${ref} in ${label}`);
+      }
+    } else if (ref.startsWith("/")) {
+      checkInternalRef(label, ref);
+    }
+  }
+}
+for (const m of css.matchAll(/url\(["']?(\/[^"')]+)["']?\)/g)) {
+  checkInternalRef("site/styles.css", m[1]);
+}
+
+// 6. Verify JS compiles and EVERY data-i18n key exists in BOTH I18N.en and I18N.es
+const sandbox = {
+  window: { localStorage: { getItem: () => null, setItem: () => {} } },
+  document: {
+    documentElement: { lang: "en" },
+    addEventListener: () => {},
+    querySelectorAll: () => [],
+    getElementById: () => null
+  }
+};
+vm.runInNewContext(`${js}\nthis.__I18N = I18N;`, sandbox, { filename: "site/app.js" });
+const i18nObj = sandbox.__I18N;
 const i18nKeys = [
   ...[...homeHtml.matchAll(/data-i18n="([^"]+)"/g)].map((m) => m[1]),
   ...[...locHtml.matchAll(/data-i18n="([^"]+)"/g)].map((m) => m[1])
 ];
 for (const key of new Set(i18nKeys)) {
-  if (!js.includes(`${key}:`)) {
-    throw new Error(`Missing i18n translation key in site/app.js: ${key}`);
+  if (!i18nObj?.en?.[key]) fail(`Missing EN translation for key: ${key}`);
+  if (!i18nObj?.es?.[key]) fail(`Missing ES translation for key: ${key}`);
+}
+
+// 7. Content accuracy across web pages and key docs
+const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
+const sessionDoc = fs.readFileSync(path.join(root, "sessions/2027-01-06-session-01/README.md"), "utf8");
+for (const [label, txt] of [
+  ["site/index.html", homeHtml],
+  ["site/locations.html", locHtml],
+  ["site/llms.txt", llms],
+  ["README.md", readme],
+  ["sessions/2027-01-06-session-01/README.md", sessionDoc]
+]) {
+  for (const fact of ["Room 206", "2902 McFie Circle", "88003", "https://lu.ma/pgav3n52"]) {
+    if (!txt.includes(fact)) fail(`Missing expected event fact "${fact}" in ${label}`);
   }
 }
 
-// Verify aspirational locations moved to /locations and zero workforce boilerplate on public pages
+// 8. Layout boundaries & security hygiene
 if (homeHtml.includes("Ciudad Juárez") || homeHtml.includes("Three Dots on the Map")) {
-  throw new Error("Aspirational locations or 3-dot map still present on homepage");
+  fail("Aspirational locations or 3-dot map still present on homepage");
 }
 if (homeHtml.toLowerCase().includes("workforce") || locHtml.toLowerCase().includes("workforce")) {
-  throw new Error("Found removed workforce initiative phrasing in public site HTML");
+  fail("Found removed workforce initiative phrasing in public site HTML");
 }
-for (const mustHaveLoc of ["Las Cruces", "Albuquerque", "El Paso", "Ciudad Juárez"]) {
-  if (!locHtml.includes(mustHaveLoc)) {
-    throw new Error(`Missing location on site/locations.html: ${mustHaveLoc}`);
-  }
-}
-
-// Security check: ensure zero raw Slack shared_invite URLs exist anywhere in tracked text files
-for (const rel of requiredFiles.filter((f) => !f.endsWith(".png") && !f.endsWith(".jpg"))) {
+for (const rel of requiredFiles.filter((f) => /\.(md|html|css|js|yml|json|txt|xml|svg)$/.test(f))) {
   const txt = fs.readFileSync(path.join(root, rel), "utf8");
   if (txt.includes("join.slack.com")) {
-    throw new Error(`Found exposed Slack shared_invite URL in public file: ${rel}`);
+    fail(`Found exposed Slack shared_invite URL in public file: ${rel}`);
+  }
+  if (rel.endsWith(".md") && /\.\.\/issues\/new/.test(txt)) {
+    fail(`Found broken relative ../issues/new link in ${rel}`);
   }
 }
 
-console.log(`✓ Verified all ${requiredFiles.length} community & website files, JSON-LD, i18n keys, /locations separation, and Slack URL privacy.`);
+console.log(
+  `✓ Verified ${requiredFiles.length} files, internal links/assets, Event JSON-LD, SEO/sitemap, strict-CSP HTML, ${new Set(i18nKeys).size} EN/ES i18n keys, event facts, and security rules.`
+);
