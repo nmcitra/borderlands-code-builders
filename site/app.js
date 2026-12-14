@@ -1,3 +1,5 @@
+const STORAGE_KEY = "bcb_lang";
+
 const I18N = {
   en: {
     status_text: "Next meetup is Jan. 6, 2027",
@@ -55,7 +57,24 @@ const I18N = {
   }
 };
 
-let currentLang = "en";
+function readSavedLang() {
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    return saved === "es" || saved === "en" ? saved : "en";
+  } catch {
+    return "en";
+  }
+}
+
+function saveLang(lang) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, lang);
+  } catch {
+    // Ignore storage errors in private browsing modes
+  }
+}
+
+let currentLang = readSavedLang();
 
 function renderLang() {
   document.documentElement.lang = currentLang;
@@ -64,6 +83,10 @@ function renderLang() {
     const key = el.getAttribute("data-i18n");
     if (dict[key]) el.textContent = dict[key];
   });
+  const langBtn = document.getElementById("langToggle");
+  if (langBtn) {
+    langBtn.setAttribute("aria-pressed", String(currentLang === "es"));
+  }
 }
 
 function downloadSession01Ics() {
@@ -79,7 +102,7 @@ function downloadSession01Ics() {
     "DTSTART:20270106T230000Z",
     "DTEND:20270107T010000Z",
     "SUMMARY:Borderlands Code Builders #01: Build Real Projects with Any AI Tool",
-    "LOCATION:NMSU Hardman & Jacobs Building Room 206\\, 2902 McFie Circle\\, Las Cruces\\, NM 88003",
+    "LOCATION:NMSU Hardman & Jacobs Undergraduate Learning Center\\, Room 206\\, 2902 McFie Circle\\, Las Cruces\\, NM 88003",
     "DESCRIPTION:Practical tips\\, live walkthroughs\\, and honest comparisons for building with any AI tool. Beginners to advanced. RSVP: https://lu.ma/pgav3n52",
     "URL:https://lu.ma/pgav3n52",
     "END:VEVENT",
@@ -98,10 +121,13 @@ function downloadSession01Ics() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  renderLang();
+
   const langBtn = document.getElementById("langToggle");
   if (langBtn) {
     langBtn.addEventListener("click", () => {
       currentLang = currentLang === "en" ? "es" : "en";
+      saveLang(currentLang);
       renderLang();
     });
   }

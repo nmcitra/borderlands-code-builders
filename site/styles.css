@@ -8,10 +8,10 @@
   --border-accent: rgba(168, 63, 24, 0.44);
   --text: #f7f4ef;
   --text-muted: #aeb8c7;
-  --text-dim: #7c8799;
+  --text-dim: #8a95a8;
   --rust: #a83f18;
   --rust-hover: #c04a1e;
-  --rust-text: #d6683c;
+  --rust-text: #e0764a;
   --rust-soft: rgba(168, 63, 24, 0.15);
   --green: #34d399;
   --green-soft: rgba(52, 211, 153, 0.12);
@@ -50,7 +50,45 @@ a {
 
 img {
   max-width: 100%;
+  height: auto;
   display: block;
+}
+
+/* Accessibility Utilities */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 16px;
+  z-index: 100;
+  background: var(--rust);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--rust-text);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 .container {
@@ -109,7 +147,7 @@ img {
 }
 
 .status-rsvp-link:hover {
-  color: #f08a62;
+  color: #f3956f;
 }
 
 /* Main Navigation: Meetups · Locations · About + ES/EN + RSVP */
@@ -184,7 +222,7 @@ img {
   color: #fff;
 }
 
-/* Buttons — Deep Rust Palette */
+/* Buttons — Deep Rust Palette (WCAG AA Verified) */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -206,6 +244,10 @@ img {
 .btn-sm {
   padding: 9px 16px;
   font-size: 0.86rem;
+}
+
+.btn-full {
+  width: 100%;
 }
 
 .btn-primary {
@@ -268,6 +310,10 @@ img {
   line-height: 1.65;
 }
 
+.mb-0 {
+  margin-bottom: 0;
+}
+
 .hero-ctas {
   display: flex;
   flex-wrap: wrap;
@@ -279,6 +325,10 @@ img {
 section {
   padding: 96px 0;
   border-bottom: 1px solid var(--border);
+}
+
+.section-last {
+  border-bottom: none;
 }
 
 .section-eyebrow {
@@ -296,13 +346,6 @@ section {
   letter-spacing: -0.02em;
   line-height: 1.2;
   margin: 0 0 28px;
-}
-
-.section-desc {
-  color: var(--text-muted);
-  font-size: 1.03rem;
-  max-width: 640px;
-  margin: -14px 0 38px;
 }
 
 /* Session #01 Showcase */
@@ -440,7 +483,7 @@ section {
 .tool-examples {
   font-family: var(--font-mono);
   font-size: 0.76rem;
-  color: #dfa38a;
+  color: #e4a68e;
   padding-top: 14px;
   border-top: 1px solid var(--border);
 }
@@ -582,7 +625,7 @@ section {
 
 .status-badge.sister {
   background: var(--rust-soft);
-  color: #e8a78c;
+  color: #ebb097;
   border: 1px solid var(--border-accent);
 }
 
@@ -610,12 +653,16 @@ section {
   border-top: 1px solid var(--border);
 }
 
-/* Clean, Refined Footer */
+.chapter-meta-info {
+  margin-bottom: 14px;
+}
+
+/* Clean, Refined Footer (All Text >= 6.1:1 WCAG AA) */
 .site-footer {
   background: #080a0e;
   border-top: 1px solid rgba(255, 255, 255, 0.07);
   padding: 72px 0 42px;
-  color: #8f9bad;
+  color: #93a0b2;
 }
 
 .footer-grid {
@@ -651,7 +698,7 @@ section {
 .footer-tagline {
   margin: 0;
   font-size: 0.9rem;
-  color: #8b97a9;
+  color: #93a0b2;
   max-width: 320px;
   line-height: 1.6;
 }
@@ -663,7 +710,7 @@ section {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #c97c5b;
+  color: #d8835f;
 }
 
 .footer-nav-list {
@@ -692,11 +739,11 @@ section {
   flex-wrap: wrap;
   gap: 14px;
   font-size: 0.82rem;
-  color: #6b7688;
+  color: #8490a3;
 }
 
 .footer-bottom a {
-  color: #8f9bad;
+  color: #a4b0c2;
   transition: color 0.15s;
 }
 
@@ -747,5 +794,17 @@ section {
   }
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
   }
 }
