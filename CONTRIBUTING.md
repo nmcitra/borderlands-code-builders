@@ -6,9 +6,9 @@ You can contribute to this community commons whether you use `git` every day or 
 
 Use our structured GitHub Issue Forms and a maintainer will format and commit your entry for you:
 
-- **[Propose a 5–15 Minute Meetup Demo](../../issues/new?template=01-propose-demo.yml)**
-- **[Submit a Written Tip or How-To](../../issues/new?template=02-share-tip.yml)**
-- **[Request a Beginner or Advanced Topic](../../issues/new?template=03-request-topic.yml)**
+- **[Propose a 5–15 Minute Meetup Demo](https://github.com/nmcitra/borderlands-code-builders/issues/new?template=01-propose-demo.yml)**
+- **[Submit a Written Tip or How-To](https://github.com/nmcitra/borderlands-code-builders/issues/new?template=02-share-tip.yml)**
+- **[Request a Beginner or Advanced Topic](https://github.com/nmcitra/borderlands-code-builders/issues/new?template=03-request-topic.yml)**
 
 ## Option 2: Open a Pull Request
 

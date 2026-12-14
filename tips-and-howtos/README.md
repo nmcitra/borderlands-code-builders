@@ -8,5 +8,5 @@ Short, plain-language recipes contributed by Borderlands Code Builders members a
 
 ## Add Yours
 
-- **Without `git`:** **[Submit a Tip Form ↗](../../issues/new?template=02-share-tip.yml)**
+- **Without `git`:** **[Submit a Tip Form ↗](https://github.com/nmcitra/borderlands-code-builders/issues/new?template=02-share-tip.yml)**
 - **Via Pull Request:** Add a `.md` file in this directory and link it above.

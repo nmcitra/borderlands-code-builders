@@ -1,6 +1,6 @@
 # Borderlands Code Builders
 
-**Hosted by [NMCITRA.org](https://nmcitra.org)** · *New Mexico Cyber Intelligence & Threat Response Alliance (501(c)(3) Community & Workforce Development)*
+**Hosted by [NMCITRA.org](https://nmcitra.org)** · *New Mexico Cyber Intelligence & Threat Response Alliance (501(c)(3))*
 
 [![Website](https://img.shields.io/badge/Website-borderlandscode.org-a83f18)](https://borderlandscode.org)
 [![Next Meetup](https://img.shields.io/badge/Jan_6,_2027-RSVP_on_Luma-34d399)](https://lu.ma/pgav3n52)
@@ -19,7 +19,7 @@ We meet in person on the **NMSU campus in Las Cruces** and collaborate year-roun
 
 | Session | Date & Time | Location | Focus | RSVP |
 | :--- | :--- | :--- | :--- | :--- |
-| **[Session #01](sessions/2027-01-06-session-01/)** | **Wed, Jan 6, 2027**<br>4:00 – 6:00 PM MST | **NMSU Main Campus**<br>Hardman & Jacobs Bldg, Room 206<br>*(2902 McFie Circle, Las Cruces)* | Build Real Projects with Any AI Tool: tips, side-by-side comparisons, safe building habits, and beginner help | **[RSVP Free ↗](https://lu.ma/pgav3n52)** |
+| **[Session #01](sessions/2027-01-06-session-01/)** | **Wed, Jan 6, 2027**<br>4:00 – 6:00 PM MST | **NMSU Main Campus**<br>Hardman & Jacobs Undergraduate Learning Center, Room 206<br>*(2902 McFie Circle, Las Cruces, NM 88003)* | Build Real Projects with Any AI Tool: tips, side-by-side comparisons, safe building habits, and beginner help | **[RSVP Free ↗](https://lu.ma/pgav3n52)** |
 
 > **Joining ChileSec Slack:** To keep spam bots out of our community workspace, we deliver the ChileSec Slack invite link automatically in your Luma RSVP confirmation email.
 
@@ -29,10 +29,10 @@ We meet in person on the **NMSU campus in Las Cruces** and collaborate year-roun
 
 You do not need to be a senior developer or prepare a polished slide deck. We value honest 5-to-15 minute walkthroughs of real workflows, including what went wrong.
 
-- **[Propose a 5–15 Minute Demo or Walkthrough ↗](../../issues/new?template=01-propose-demo.yml)** — Show a project, a prompt workflow, a side-by-side tool comparison, or a mistake you fixed.
-- **[Share a Written Tip or How-To ↗](../../issues/new?template=02-share-tip.yml)** — No `git` knowledge required; fill out the form and we will add your tip to [`tips-and-howtos/`](tips-and-howtos/).
-- **[Request a Topic or Ask a Beginner Question ↗](../../issues/new?template=03-request-topic.yml)** — Tell us what you want demonstrated at an upcoming meetup.
-- **[Co-Host a Future Borderlands Table ↗](../../issues/new?template=04-cohost-location.yml)** — Help light up future in-person tables in El Paso or Ciudad Juárez.
+- **[Propose a 5–15 Minute Demo or Walkthrough ↗](https://github.com/nmcitra/borderlands-code-builders/issues/new?template=01-propose-demo.yml)** — Show a project, a prompt workflow, a side-by-side tool comparison, or a mistake you fixed.
+- **[Share a Written Tip or How-To ↗](https://github.com/nmcitra/borderlands-code-builders/issues/new?template=02-share-tip.yml)** — No `git` knowledge required; fill out the form and we will add your tip to [`tips-and-howtos/`](tips-and-howtos/).
+- **[Request a Topic or Ask a Beginner Question ↗](https://github.com/nmcitra/borderlands-code-builders/issues/new?template=03-request-topic.yml)** — Tell us what you want demonstrated at an upcoming meetup.
+- **[Co-Host a Future Borderlands Table ↗](https://github.com/nmcitra/borderlands-code-builders/issues/new?template=04-cohost-location.yml)** — Help light up future in-person tables in El Paso or Ciudad Juárez.
 
 ---
 
@@ -66,4 +66,4 @@ AI coding tools shift every few weeks. Bring whichever tool matches your budget,
 
 ## Hosted by NMCITRA.org
 
-Borderlands Code Builders is stewarded by the **[New Mexico Cyber Intelligence & Threat Response Alliance (NMCITRA.org)](https://nmcitra.org)** as part of our 501(c)(3) community and workforce development mission — helping students, small businesses, public-sector teams, and developers build practically and securely with modern AI tools.
+Borderlands Code Builders is hosted by the **[New Mexico Cyber Intelligence & Threat Response Alliance (NMCITRA.org)](https://nmcitra.org)** (501(c)(3)), helping students, small businesses, and developers build practically and safely with modern AI tools.

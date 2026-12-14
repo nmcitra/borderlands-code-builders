@@ -2,7 +2,7 @@
 
 - **Date & Time:** Wednesday, January 6, 2027 · 4:00 PM – 6:00 PM MST
 - **Location:** NMSU Main Campus, Hardman & Jacobs Undergraduate Learning Center (2902 McFie Circle), **Room 206**, Las Cruces, NM 88003
-- **Host:** [NMCITRA.org](https://nmcitra.org) *(501(c)(3) Community & Workforce Development)*
+- **Host:** [NMCITRA.org](https://nmcitra.org) *(501(c)(3) Nonprofit)*
 - **RSVP:** **[lu.ma/pgav3n52](https://lu.ma/pgav3n52)** *(Free & open to all)*
 
 ## Session Format (4:00 – 6:00 PM)
@@ -14,6 +14,6 @@
 
 ## Demo Sign-Ups & Shared Links
 
-Want to show a 5-to-15 minute workflow at Session #01? **[Open a quick Demo Proposal Issue ↗](../../../issues/new?template=01-propose-demo.yml)**.
+Want to show a 5-to-15 minute workflow at Session #01? **[Open a quick Demo Proposal Issue ↗](https://github.com/nmcitra/borderlands-code-builders/issues/new?template=01-propose-demo.yml)**.
 
 Recap links, shared prompts, and code snippets from Room 206 will be added right below after the session.
