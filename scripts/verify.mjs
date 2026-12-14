@@ -1,37 +1,20 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
-import { buildIntakePlan, scanForSecrets } from "./intake-issue.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const siteDir = path.join(root, "site");
 
 const requiredFiles = [
   "README.md",
-  "CODE_OF_CONDUCT.md",
-  "CONTRIBUTING.md",
   "SECURITY.md",
   "AGENTS.md",
   "LICENSE",
   "vercel.json",
   "package.json",
   "scripts/dev-server.mjs",
-  "scripts/intake-issue.mjs",
+  "scripts/verify.mjs",
   ".github/workflows/verify.yml",
-  ".github/workflows/auto-intake.yml",
-  ".github/ISSUE_TEMPLATE/01-propose-demo.yml",
-  ".github/ISSUE_TEMPLATE/02-share-tip.yml",
-  ".github/ISSUE_TEMPLATE/03-request-topic.yml",
-  ".github/ISSUE_TEMPLATE/04-cohost-location.yml",
-  ".github/ISSUE_TEMPLATE/05-share-resource.yml",
-  ".github/ISSUE_TEMPLATE/config.yml",
-  ".github/PULL_REQUEST_TEMPLATE.md",
-  "sessions/README.md",
-  "sessions/_template/README.md",
-  "sessions/2027-01-06-session-01/README.md",
-  "tips-and-howtos/README.md",
-  "tips-and-howtos/safe-ai-coding-checklist.md",
-  "starter-kits/README.md",
   "site/favicon.ico",
   "site/robots.txt",
   "site/sitemap.xml",
@@ -132,7 +115,7 @@ if (!Array.isArray(eventNode.image) || eventNode.image.length === 0) {
   fail("Event JSON-LD must include image array");
 }
 
-// 4. Verify canonical / OG / Twitter / Sitemap / Robots URL consistency (no trailing-slash mismatch)
+// 4. Verify canonical / OG / Twitter / Sitemap / Robots URL consistency
 if (!homeHtml.includes('<link rel="canonical" href="https://borderlandscode.org" />')) {
   fail("index.html canonical must be https://borderlandscode.org (no trailing slash)");
 }
@@ -153,6 +136,9 @@ for (const [label, html] of [["index.html", homeHtml], ["locations.html", locHtm
   }
   if (html.includes('style="')) {
     fail(`${label} contains inline style="..." attribute (violates strict CSP style-src 'self')`);
+  }
+  if (/github\.com\/nmcitra\/borderlands-code-builders(?=["'/])/.test(html)) {
+    fail(`${label} still links to site repo instead of borderlands-code-builders-meetups`);
   }
 }
 if (!sitemap.includes("<loc>https://borderlandscode.org</loc>") || !sitemap.includes("<loc>https://borderlandscode.org/locations</loc>")) {
@@ -222,19 +208,20 @@ for (const key of new Set(i18nKeys)) {
   if (!i18nObj?.es?.[key]) fail(`Missing ES translation for key: ${key}`);
 }
 
-// 7. Content accuracy across web pages and key docs
+// 7. Content accuracy across web pages and README
 const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
-const sessionDoc = fs.readFileSync(path.join(root, "sessions/2027-01-06-session-01/README.md"), "utf8");
 for (const [label, txt] of [
   ["site/index.html", homeHtml],
   ["site/locations.html", locHtml],
   ["site/llms.txt", llms],
-  ["README.md", readme],
-  ["sessions/2027-01-06-session-01/README.md", sessionDoc]
+  ["README.md", readme]
 ]) {
   for (const fact of ["Room 206", "2902 McFie Circle", "88003", "https://lu.ma/pgav3n52"]) {
     if (!txt.includes(fact)) fail(`Missing expected event fact "${fact}" in ${label}`);
   }
+}
+if (!homeHtml.includes("Parking is free after 4:30 PM")) {
+  fail("Missing free parking after 4:30 PM note in site/index.html");
 }
 
 // 8. Layout boundaries & security hygiene
@@ -263,125 +250,13 @@ for (const [label, txt] of [
   if (/chilesec/i.test(txt)) fail(`ChileSec Slack mention must stay off public website surface: ${label}`);
   if (/marty/i.test(txt)) fail(`Removed third-party personal name found in ${label}`);
 }
-for (const rel of requiredFiles.filter((f) => /\.(md|html|css|js|yml|json|txt|xml|svg)$/.test(f))) {
+for (const rel of requiredFiles.filter((f) => /\.(md|html|css|js|mjs|yml|json|txt|xml|svg)$/.test(f))) {
   const txt = fs.readFileSync(path.join(root, rel), "utf8");
-  if (txt.includes("join.slack.com")) {
+  if (rel !== "scripts/verify.mjs" && txt.includes("join.slack.com")) {
     fail(`Found exposed Slack shared_invite URL in public file: ${rel}`);
   }
-  if (rel.endsWith(".md") && /\.\.\/issues\/new/.test(txt)) {
-    fail(`Found broken relative ../issues/new link in ${rel}`);
-  }
-}
-
-// 9. Automated intake markers & unit tests for scripts/intake-issue.mjs
-const tipsReadme = fs.readFileSync(path.join(root, "tips-and-howtos/README.md"), "utf8");
-if (!tipsReadme.includes("<!-- AUTO:TIPS-INDEX -->")) {
-  fail("tips-and-howtos/README.md missing <!-- AUTO:TIPS-INDEX --> marker");
-}
-const sessionTemplate = fs.readFileSync(path.join(root, "sessions/_template/README.md"), "utf8");
-for (const marker of ["<!-- AUTO:PRE-MEETUP -->", "<!-- AUTO:DEMO-SIGNUPS -->", "<!-- AUTO:POST-MEETUP -->"]) {
-  if (!sessionDoc.includes(marker)) {
-    fail(`sessions/2027-01-06-session-01/README.md missing ${marker} marker`);
-  }
-  if (!sessionTemplate.includes(marker)) {
-    fail(`sessions/_template/README.md missing ${marker} marker`);
-  }
-}
-
-const tipPlan = buildIntakePlan(
-  {
-    number: 101,
-    title: "[Tip] Keep prompts short and testable",
-    author: "builder-lc",
-    labels: ["community-tip"],
-    date: "2027-01-07",
-    body: [
-      "### AI Tool(s)\n\nClaude Code, Manus",
-      "### Related Meetup Session (optional)\n\n2027-01-06-session-01",
-      "### Skill Level\n\nBeginner",
-      "### The Tip / Step-by-Step How-To\n\n1. Write one small test first.\n2. Ask your AI tool to make it pass."
-    ].join("\n\n")
-  },
-  root
-);
-if (tipPlan.status !== "ready" || tipPlan.writes.length !== 1 || tipPlan.edits.length !== 2) {
-  fail("Automated intake test failed for community-tip");
-}
-
-const preResourcePlan = buildIntakePlan(
-  {
-    number: 102,
-    title: "[Resource] NMSU starter repo",
-    author: "builder-lc",
-    labels: ["meetup-resource"],
-    date: "2027-01-04",
-    body: [
-      "### When is this for?\n\nIn advance of a meetup (pre-meetup)",
-      "### Meetup Session\n\n2027-01-06-session-01",
-      "### Resource Type\n\nCode Repo / Live Demo Link",
-      "### AI Tool(s) Involved\n\nCursor, Manus",
-      "### Primary Link (Repo, Demo, Docs, or Gist — optional)\n\nhttps://github.com/nmcitra/borderlands-code-builders",
-      "### Summary, Setup Steps, or Code Snippet\n\nClone and run npm run dev before Room 206."
-    ].join("\n\n")
-  },
-  root
-);
-if (
-  preResourcePlan.status !== "ready" ||
-  preResourcePlan.edits[0]?.marker !== "<!-- AUTO:PRE-MEETUP -->" ||
-  !preResourcePlan.writes[0]?.path.startsWith("sessions/2027-01-06-session-01/resources/")
-) {
-  fail("Automated intake test failed for pre-meetup resource");
-}
-
-const postResourcePlan = buildIntakePlan(
-  {
-    number: 103,
-    title: "[Resource] Session 01 Ollama benchmark",
-    author: "builder-lc",
-    labels: ["meetup-resource"],
-    date: "2027-01-07",
-    body: [
-      "### When is this for?\n\nAfter a meetup (recap, code, or follow-up)",
-      "### Meetup Session\n\n2027-01-06-session-01",
-      "### Resource Type\n\nMeetup Notes / Recap / Slides",
-      "### AI Tool(s) Involved\n\nOllama",
-      "### Summary, Setup Steps, or Code Snippet\n\nTiming notes from local Qwen run."
-    ].join("\n\n")
-  },
-  root
-);
-if (postResourcePlan.status !== "ready" || postResourcePlan.edits[0]?.marker !== "<!-- AUTO:POST-MEETUP -->") {
-  fail("Automated intake test failed for post-meetup resource");
-}
-
-const demoPlan = buildIntakePlan(
-  {
-    number: 104,
-    title: "[Demo] Automating invoices with Manus",
-    author: "builder-lc",
-    labels: ["demo-proposal"],
-    body: [
-      "### Target Meetup Session\n\n2027-01-06-session-01",
-      "### What would you like to show?\n\nAutomating invoices with Manus",
-      "### Which AI tool(s) are involved?\n\nManus",
-      "### Best audience fit\n\nComplete Beginners & Up",
-      "### Preferred format\n\nIn-person at NMSU (Las Cruces)"
-    ].join("\n\n")
-  },
-  root
-);
-if (demoPlan.status !== "ready" || demoPlan.edits[0]?.marker !== "<!-- AUTO:DEMO-SIGNUPS -->") {
-  fail("Automated intake test failed for demo-proposal");
-}
-
-const fakeKey = ["sk", "proj", "ABCDEF1234567890abcdef1234567890"].join("-");
-const blockedKey = scanForSecrets(`Here is my key ${fakeKey}`);
-const blockedSlack = scanForSecrets(`Join https://${["join", "slack", "com"].join(".")}/t/demo/shared_invite/abc`);
-if (blockedKey.safe || blockedSlack.safe) {
-  fail("Secret scanner failed to block leaked key or Slack invite URL");
 }
 
 console.log(
-  `✓ Verified ${requiredFiles.length} files, internal links/assets, Event JSON-LD, SEO/sitemap, strict-CSP HTML, ${new Set(i18nKeys).size} EN/ES i18n keys, event facts, automated intake pipeline, and security rules.`
+  `✓ Verified ${requiredFiles.length} site files, internal links/assets, Event JSON-LD, SEO/sitemap, strict-CSP HTML, ${new Set(i18nKeys).size} EN/ES i18n keys, event facts, Meetups repo links, and security rules.`
 );

@@ -9,16 +9,17 @@ Borderlands Code Builders is a vendor-neutral AI coding community spanning the P
 - **Sister Node:** Claude Code ABQ (Albuquerque, NM).
 
 ## Purpose
-Neighbors trading tips, tricks, and practical how-tos for building real projects with any AI coding tool (Claude Code, ChatGPT/Codex, Cursor, Antigravity, Windsurf, and local open models) — from complete beginners to advanced developers, paired with practical security habits.
+Neighbors trading tips, tricks, and practical how-tos for building real projects with any AI coding tool (Claude Code, Manus, ChatGPT/Codex, Cursor, Antigravity, Windsurf, and local open models) — from complete beginners to advanced developers, paired with practical security habits.
 
 ## Session #01 (Las Cruces Kickoff)
 - **Title:** Borderlands Code Builders #01: Build Real Projects with Any AI Tool
 - **When:** Wednesday, January 6, 2027 · 4:00 PM – 6:00 PM MST
-- **Where:** New Mexico State University (NMSU) Main Campus, Hardman and Jacobs Undergraduate Learning Center (2902 McFie Circle), Room 206, Las Cruces, NM 88003
+- **Where:** New Mexico State University (NMSU) Main Campus, Hardman and Jacobs Undergraduate Learning Center (2902 McFie Circle), Room 206, Las Cruces, NM 88003 (Parking is free after 4:30 PM)
 - **Cost:** Free and open to the public
 
 ## Official Links
 - **Website:** https://borderlandscode.org
+- **Public Meetups GitHub Hub:** https://github.com/nmcitra/borderlands-code-builders-meetups
 - **Session #01 Direct RSVP:** https://lu.ma/pgav3n52
 - **Events & RSVP Calendar:** https://lu.ma/borderlands-code-builders
 - **Host Organization:** https://nmcitra.org
