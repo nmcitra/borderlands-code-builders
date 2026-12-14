@@ -21,8 +21,20 @@
 
 Open to builders across Las Cruces, the Borderlands, and anywhere else in New Mexico, West Texas, or Arizona.
 
-## Demo Sign-Ups & Shared Links
+## Pre-Meetup Resources & Prep Links
 
-Want to show a 5-to-15 minute workflow at Session #01? **[Open a quick Demo Proposal Issue ↗](https://github.com/nmcitra/borderlands-code-builders/issues/new?template=01-propose-demo.yml)**.
+Want to share a starter repo, tool config, or setup link in advance? **[Submit a Pre-Meetup Resource ↗](https://github.com/nmcitra/borderlands-code-builders/issues/new?template=05-share-resource.yml)** (formatted and linked here automatically).
 
-Recap links, shared prompts, and code snippets from Room 206 will be added right below after the session.
+<!-- AUTO:PRE-MEETUP -->
+
+## Demo Sign-Ups
+
+Want to show a 5-to-15 minute workflow at Session #01? **[Open a Demo Proposal ↗](https://github.com/nmcitra/borderlands-code-builders/issues/new?template=01-propose-demo.yml)** (added here automatically).
+
+<!-- AUTO:DEMO-SIGNUPS -->
+
+## Post-Meetup Recap & Shared Code
+
+Sharing code, prompts, slides, or notes after Session #01? **[Submit a Post-Meetup Resource ↗](https://github.com/nmcitra/borderlands-code-builders/issues/new?template=05-share-resource.yml)** or **[Submit a Written Tip ↗](https://github.com/nmcitra/borderlands-code-builders/issues/new?template=02-share-tip.yml)** (archived and linked here automatically).
+
+<!-- AUTO:POST-MEETUP -->

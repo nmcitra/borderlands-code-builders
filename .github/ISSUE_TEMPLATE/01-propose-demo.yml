@@ -7,6 +7,16 @@ body:
     attributes:
       value: |
         We prefer unpolished, honest walkthroughs over rehearsed pitches. Five to fifteen minutes is ideal.
+        Once submitted, our automated workflow formats your proposal and opens a Pull Request to add it to the session agenda.
+  - type: dropdown
+    id: session
+    attributes:
+      label: "Target Meetup Session"
+      options:
+        - "2027-01-06-session-01"
+        - "Next available meetup"
+    validations:
+      required: true
   - type: input
     id: topic
     attributes:
@@ -18,7 +28,7 @@ body:
     id: tools
     attributes:
       label: "Which AI tool(s) are involved?"
-      placeholder: "e.g., Claude Code, ChatGPT, Cursor, Antigravity, Codex, Ollama, Bolt..."
+      placeholder: "e.g., Claude Code, Manus, ChatGPT, Cursor, Antigravity, Codex, Ollama, Bolt..."
     validations:
       required: true
   - type: dropdown

@@ -1,0 +1,69 @@
+name: "Share Tools, Code, or Meetup Resources (Before or After)"
+description: "Submit tools, code repos, starter configs, prompts, or post-meetup recap links. Our GitHub Action formats and opens a PR automatically."
+title: "[Resource] "
+labels: ["meetup-resource"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit resources **before** a meetup (so attendees can preview setups or repos) or **after** a meetup (to archive demos, code, and notes).
+        Once submitted, our automated workflow scans for leaked secrets, formats a Markdown entry, updates the index, and opens a Pull Request automatically.
+  - type: dropdown
+    id: timing
+    attributes:
+      label: "When is this for?"
+      options:
+        - "In advance of a meetup (pre-meetup)"
+        - "After a meetup (recap, code, or follow-up)"
+        - "General community library"
+    validations:
+      required: true
+  - type: dropdown
+    id: session
+    attributes:
+      label: "Meetup Session"
+      options:
+        - "2027-01-06-session-01"
+        - "General / Not tied to a single meetup"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "Resource Type"
+      options:
+        - "Code Repo / Live Demo Link"
+        - "Tool / Config / Starter Kit"
+        - "Prompt / Workflow Pattern"
+        - "Meetup Notes / Recap / Slides"
+    validations:
+      required: true
+  - type: input
+    id: tools
+    attributes:
+      label: "AI Tool(s) Involved"
+      placeholder: "e.g., Claude Code, Manus, ChatGPT, Cursor, Antigravity, Codex, Ollama..."
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: "Primary Link (Repo, Demo, Docs, or Gist — optional)"
+      placeholder: "https://github.com/..."
+    validations:
+      required: false
+  - type: textarea
+    id: details
+    attributes:
+      label: "Summary, Setup Steps, or Code Snippet"
+      description: "Explain what this does, how to try it, or what broke and how you fixed it. Never include real API keys, tokens, or private invite URLs."
+      placeholder: "What you built or found, why it helps, and any quick steps to run it..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: "Safety Check"
+      options:
+        - label: "I confirm zero real API keys, tokens, .env values, private employer code, or raw Slack invite URLs are included."
+          required: true
