@@ -13,9 +13,9 @@ const requiredFiles = [
   "llms.txt",
   "README.md",
   "assets/avatar.png",
-  "assets/cover.png",
-  "assets/og-card.png",
-  "assets/session-01.png",
+  "assets/cover.jpg",
+  "assets/og-card.jpg",
+  "assets/session-01.jpg",
   "assets/organ-mountains.jpg"
 ];
 

@@ -2,7 +2,7 @@
 
 **Hosted by [NMCITRA.org](https://nmcitra.org)** *(New Mexico Cyber Intelligence & Threat Response Alliance — 501(c)(3) Community & Workforce Development)*
 
-![Borderlands Code Builders Banner](assets/cover.png)
+![Borderlands Code Builders Banner](assets/cover.jpg)
 
 A vendor-neutral, async-first + local tabletop community for building real projects with **any AI tool** — trading tips, tricks, and practical how-tos from complete beginners to advanced engineers.
 
