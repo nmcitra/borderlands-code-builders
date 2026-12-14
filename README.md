@@ -15,6 +15,7 @@ A vendor-neutral, async-first + local tabletop community for building real proje
 
 ## Links
 
+- **Official Website:** [borderlandscode.org](https://borderlandscode.org)
 - **Luma Event Calendar:** [lu.ma/borderlands-code-builders](https://lu.ma/borderlands-code-builders)
 - **Host Nonprofit:** [nmcitra.org](https://nmcitra.org)
 - **AI Agent Index:** [`/llms.txt`](llms.txt)

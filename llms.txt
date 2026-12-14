@@ -18,6 +18,7 @@ Neighbors trading tips, tricks, and practical how-tos for building real projects
 - **Cost:** Free and open to the public
 
 ## Official Links
+- **Website:** https://borderlandscode.org
 - **Events & RSVP Calendar:** https://lu.ma/borderlands-code-builders
 - **Host Organization:** https://nmcitra.org
 - **Async Community Hallway:** ChileSec Community Slack
