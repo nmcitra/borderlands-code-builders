@@ -13,6 +13,8 @@ const requiredFiles = [
   "llms.txt",
   "README.md",
   "assets/avatar.png",
+  "assets/nmcitra-logo-dark.png",
+  "assets/nmcitra-logo-light.png",
   "assets/cover.jpg",
   "assets/og-card.jpg",
   "assets/session-01.jpg",

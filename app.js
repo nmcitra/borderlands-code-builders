@@ -1,4 +1,3 @@
-// Configuration: swap SLACK_INVITE_URL anytime if you want a direct public ChileSec invite link.
 const CONFIG = {
   lumaUrl: "https://lu.ma/borderlands-code-builders",
   session01Url: "https://lu.ma/pgav3n52",
@@ -14,10 +13,10 @@ const NODE_DATA = {
       badgeText: "● ACTIVE NODE · HOSTED BY NMCITRA.ORG",
       title: "Las Cruces, New Mexico",
       summary:
-        "Dot #1 is live. Hosted by NMCITRA.org with in-person tips, tricks, and how-to sessions on the NMSU campus plus ongoing async collaboration in ChileSec Slack.",
+        "Dot #1 is live. Hosted by NMCITRA.org with in-person tips, tricks, and how-to sessions at NMSU plus async collaboration in ChileSec Slack.",
       bullets: [
         "Session #01: Wed, Jan 6, 2027 (4:00–6:00 PM MST) at NMSU Hardman & Jacobs Bldg, Room 206",
-        "All skill levels welcome: NMSU & DACC students, working devs, researchers, and first-time builders",
+        "All skill levels welcome: students, working devs, researchers, and first-time builders",
         "Connected north to sister community Claude Code ABQ inside ChileSec Slack"
       ],
       ctaText: "RSVP for Las Cruces Session #01 ↗",
@@ -28,13 +27,13 @@ const NODE_DATA = {
       badgeText: "◌ FUTURE IN-PERSON NODE · ONLINE TODAY",
       title: "El Paso, Texas",
       summary:
-        "El Paso builders participate today in our ChileSec Slack channel and virtual how-to calls. Local in-person table sessions flip from grey to green as El Paso co-stewards step forward.",
+        "El Paso builders participate today in ChileSec Slack and virtual how-to calls. Local table sessions flip to live as El Paso co-stewards step forward.",
       bullets: [
-        "Join async tip exchanges and virtual tool comparisons right now with zero I-10 drive",
-        "How to light up El Paso: 2 local co-stewards + 1 welcoming room (UTEP, EPCC, library, or coworking) + 3 laptops",
-        "Backed by NMCITRA.org's playbook, Luma calendar, and shared community hallway"
+        "Join async tip exchanges and virtual tool comparisons today with zero I-10 drive",
+        "To light up El Paso: 2 local co-stewards + 1 welcoming room (UTEP, EPCC, library, or coworking) + 3 laptops",
+        "Backed by NMCITRA.org's playbook and shared Luma calendar"
       ],
-      ctaText: "Raise Your Hand to Co-Host El Paso →",
+      ctaText: "Co-Host the El Paso Node →",
       ctaHref: CONFIG.cohostMailto
     },
     cjz: {
@@ -42,13 +41,13 @@ const NODE_DATA = {
       badgeText: "◌ FUTURE IN-PERSON NODE · ONLINE TODAY",
       title: "Ciudad Juárez, Chihuahua",
       summary:
-        "Async-first collaboration means builders across Juárez join every tip thread and virtual session without bridge waits. Local tabletop sessions light up when Juárez co-hosts step up.",
+        "Async collaboration lets builders across Juárez join every tip thread and virtual session without bridge waits. Local tables light up with Juárez co-hosts.",
       bullets: [
-        "Collaborate in English or Spanish across async how-to threads and shared repos today",
-        "Welcome to builders across UACJ, ITCJ, Tec de Monterrey, industry, and independent makers",
-        "How to light up Cd. Juárez: 2 local co-stewards + 1 public table + shared Borderlands banner"
+        "Collaborate in English or Spanish across async how-to threads today",
+        "Open to builders across UACJ, ITCJ, Tec de Monterrey, industry, and independent makers",
+        "To light up Cd. Juárez: 2 local co-stewards + 1 public table + shared Borderlands banner"
       ],
-      ctaText: "Raise Your Hand to Co-Host Cd. Juárez →",
+      ctaText: "Co-Host the Cd. Juárez Node →",
       ctaHref: CONFIG.cohostMailto
     }
   },
@@ -58,10 +57,10 @@ const NODE_DATA = {
       badgeText: "● NODO ACTIVO · ORGANIZADO POR NMCITRA.ORG",
       title: "Las Cruces, Nuevo México",
       summary:
-        "El Punto #1 está activo. Organizado por NMCITRA.org con sesiones prácticas presenciales en el campus de NMSU y colaboración asíncrona en el Slack de ChileSec.",
+        "El Punto #1 está activo. Organizado por NMCITRA.org con sesiones prácticas en NMSU y colaboración asíncrona en ChileSec Slack.",
       bullets: [
         "Sesión #01: Miércoles 6 de enero de 2027 (4:00–6:00 PM MST) en NMSU Hardman & Jacobs, Salón 206",
-        "Todos los niveles: estudiantes, desarrolladores, investigadores y principiantes curiosos",
+        "Todos los niveles: estudiantes, desarrolladores, investigadores y principiantes",
         "Conectado con nuestra comunidad hermana Claude Code ABQ en ChileSec Slack"
       ],
       ctaText: "Confirmar asistencia en Luma ↗",
@@ -69,30 +68,30 @@ const NODE_DATA = {
     },
     ep: {
       badgeClass: "status-badge future",
-      badgeText: "◌ PRÓXIMO NODO PRESENCIAL · ACTIVO EN LÍNEA HOY",
+      badgeText: "◌ PRÓXIMO NODO PRESENCIAL · EN LÍNEA HOY",
       title: "El Paso, Texas",
       summary:
-        "Constructores de El Paso ya participan en línea en ChileSec Slack y sesiones virtuales. Las mesas presenciales se encenderán con co-organizadores locales.",
+        "Constructores de El Paso ya participan en línea en ChileSec Slack. Las mesas presenciales se activan con co-organizadores locales.",
       bullets: [
         "Participa hoy en guías prácticas y sesiones virtuales sin manejar por la I-10",
-        "Cómo encender El Paso: 2 co-organizadores locales + 1 espacio abierto (UTEP, EPCC, biblioteca o coworking) + 3 laptops",
+        "Para encender El Paso: 2 co-organizadores locales + 1 espacio abierto + 3 laptops",
         "Respaldado por NMCITRA.org y nuestro calendario compartido en Luma"
       ],
-      ctaText: "Quiero co-organizar el nodo de El Paso →",
+      ctaText: "Co-organizar el nodo de El Paso →",
       ctaHref: CONFIG.cohostMailto
     },
     cjz: {
       badgeClass: "status-badge future",
-      badgeText: "◌ PRÓXIMO NODO PRESENCIAL · ACTIVO EN LÍNEA HOY",
+      badgeText: "◌ PRÓXIMO NODO PRESENCIAL · EN LÍNEA HOY",
       title: "Ciudad Juárez, Chihuahua",
       summary:
-        "Gracias al formato asíncrono y virtual, la comunidad de Juárez participa hoy sin filas en el puente. El nodo presencial se activa cuando co-anfitriones locales levanten la mano.",
+        "La comunidad de Juárez participa hoy en línea sin filas en el puente. El nodo presencial se activa con co-anfitriones locales.",
       bullets: [
         "Comparte consejos, trucos y tutoriales en español o inglés desde hoy",
-        "Abierto a estudiantes y profesionales de UACJ, ITCJ, Tec de Monterrey, industria y creadores independientes",
-        "Cómo encender Cd. Juárez: 2 co-organizadores locales + 1 mesa abierta a la comunidad"
+        "Abierto a estudiantes y profesionales de UACJ, ITCJ, Tec de Monterrey e independientes",
+        "Para encender Cd. Juárez: 2 co-organizadores locales + 1 mesa abierta"
       ],
-      ctaText: "Quiero co-organizar el nodo de Cd. Juárez →",
+      ctaText: "Co-organizar el nodo de Cd. Juárez →",
       ctaHref: CONFIG.cohostMailto
     }
   }
@@ -100,64 +99,38 @@ const NODE_DATA = {
 
 const I18N = {
   en: {
+    nav_event: "Jan 6 Meetup",
     nav_nodes: "3-City Map",
-    nav_event: "Jan 6 Kickoff",
-    nav_tools: "Any AI Tool",
-    nav_async: "Async Slack",
-    nav_host: "NMCITRA",
-    nav_rsvp: "RSVP on Luma ↗",
-    hero_eyebrow: "Hosted by NMCITRA.org · Beginners to Advanced · Free Community Effort",
+    nav_rsvp: "RSVP ↗",
     hero_title: "Build Real Projects With Any AI Tool.",
     hero_lead:
-      "Neighbors across the Borderlands trading tips, tricks, and practical how-tos for building software with AI. First-time builders sit alongside working engineers. Zero sales pitches, zero vendor lock-in.",
-    hero_cta_primary: "Join Session #01 · Jan 6 at NMSU",
-    hero_cta_luma: "Subscribe on Luma ↗",
-    s1_eyebrow: "Session #01 · Dot #1 Lights Up at NMSU",
-    s1_heading: "Kickoff Meetup in Las Cruces",
-    s1_desc:
-      "Hosted by NMCITRA.org on the New Mexico State University campus. Bring a laptop to follow along or show a tip, or walk in with your questions and see how builders use AI tools step by step.",
-    map_eyebrow: "Three Cities · One Corridor · Honest Scale",
+      "Tips, tricks, and practical how-tos from beginners to advanced. Free and open across the Borderlands.",
+    hero_cta_primary: "RSVP Free · Jan 6 at NMSU ↗",
+    s1_eyebrow: "Session #01 · Las Cruces",
+    s1_heading: "Jan 6 Kickoff at NMSU",
+    map_eyebrow: "Three Cities · Async + Local",
     map_heading: "Three Dots on the Map. One Lit Today.",
     map_desc:
-      "We run online and asynchronously across the entire Paso del Norte region right now, and host in-person table sessions in cities with active local stewards. Click any city node below.",
-    tools_eyebrow: "Zero Vendor Allegiance · Plain English",
-    tools_heading: 'What "Any AI Tool" Means in Practice',
-    tools_desc:
-      "AI tools change every month, so locking a community to one company shuts people out. Bring whichever tool fits your budget and comfort level, and compare notes openly.",
-    rhythm_eyebrow: "Async by Default · In-Person When Lit",
-    rhythm_heading: "Built Across ChileSec Slack & Local Tables",
-    rhythm_desc:
-      "Nobody gets shut out by an I-10 night drive or a wait at the international bridge. Most of our learning happens asynchronously all month, backed by virtual calls and local meetups."
+      "We collaborate online every week in the ChileSec Community Slack (alongside sister group Claude Code ABQ) and meet in person as each city lights up.",
+    tools_eyebrow: "Any AI Tool · All Levels",
+    tools_heading: "Bring Whatever You Build With"
   },
   es: {
+    nav_event: "Reunión 6 Ene",
     nav_nodes: "Mapa 3 Ciudades",
-    nav_event: "6 Ene · Inicio",
-    nav_tools: "Cualquier IA",
-    nav_async: "Slack Asíncrono",
-    nav_host: "NMCITRA",
-    nav_rsvp: "Registro en Luma ↗",
-    hero_eyebrow: "Organizado por NMCITRA.org · Principiantes a Avanzados · Comunidad Gratuita",
+    nav_rsvp: "Registro ↗",
     hero_title: "Construye Proyectos Reales Con Cualquier Herramienta de IA.",
     hero_lead:
-      "Vecinos de toda la región fronteriza compartiendo consejos, trucos y guías prácticas para crear software con IA. Principiantes aprenden junto a ingenieros con experiencia. Sin ventas ni ataduras a una sola marca.",
-    hero_cta_primary: "Sesión #01 · 6 de Enero en NMSU",
-    hero_cta_luma: "Suscribirse en Luma ↗",
-    s1_eyebrow: "Sesión #01 · Se Enciende el Punto #1 en NMSU",
-    s1_heading: "Primera Reunión en Las Cruces",
-    s1_desc:
-      "Organizado por NMCITRA.org en el campus de New Mexico State University. Trae tu laptop para practicar o mostrar un truco, o ven con tus preguntas para aprender paso a paso.",
-    map_eyebrow: "Tres Ciudades · Un Corredor · Escala Honesta",
+      "Consejos, trucos y guías prácticas desde principiantes hasta avanzados. Gratuito y abierto en toda la frontera.",
+    hero_cta_primary: "Registro Gratis · 6 Ene en NMSU ↗",
+    s1_eyebrow: "Sesión #01 · Las Cruces",
+    s1_heading: "Inicio el 6 de Enero en NMSU",
+    map_eyebrow: "Tres Ciudades · En Línea y Local",
     map_heading: "Tres Puntos en el Mapa. Uno Encendido Hoy.",
     map_desc:
-      "Colaboramos en línea de forma asíncrona en toda la región Paso del Norte hoy mismo, y abrimos sesiones presenciales conforme cada ciudad suma co-organizadores locales.",
-    tools_eyebrow: "Sin Ataduras de Marca · Lenguaje Claro",
-    tools_heading: 'Qué Significa "Cualquier Herramienta de IA"',
-    tools_desc:
-      "Las herramientas cambian cada mes. Trae la plataforma que mejor se ajuste a ti y comparemos resultados reales lado a lado.",
-    rhythm_eyebrow: "Asíncrono por Defecto · Presencial en Nodos Activos",
-    rhythm_heading: "Conectados en ChileSec Slack y Mesas Locales",
-    rhythm_desc:
-      "Nadie queda fuera por el tráfico en la I-10 ni por las filas del puente internacional. Aprendemos juntos todo el mes en Slack, llamadas virtuales y mesas locales."
+      "Colaboramos cada semana en ChileSec Slack (junto a Claude Code ABQ) y nos reunimos en persona conforme cada ciudad se activa.",
+    tools_eyebrow: "Cualquier Herramienta de IA · Todos los Niveles",
+    tools_heading: "Trae la Herramienta con la que Construyes"
   }
 };
 
@@ -203,7 +176,6 @@ function renderLang() {
 }
 
 function downloadSession01Ics() {
-  // Wed Jan 6, 2027 4:00 PM - 6:00 PM MST (UTC-7 => 23:00Z to Jan 7 01:00Z)
   const icsLines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
