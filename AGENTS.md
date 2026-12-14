@@ -8,7 +8,9 @@ Instructions for AI coding assistants (Claude Code, Antigravity, Cursor, Codex, 
 - `sessions/` — Archive of per-meetup agendas, demo links, and recap notes.
 - `tips-and-howtos/` — Plain-language community guides across AI coding tools and skill levels.
 - `starter-kits/` — Reusable templates and local model setups.
-- `scripts/verify.mjs` — Integrity verifier for `site/` assets, JSON-LD metadata, and EN/ES translations.
+- `scripts/verify.mjs` — Integrity verifier for `site/` assets, JSON-LD metadata, EN/ES translations, and automated intake tests.
+- `scripts/intake-issue.mjs` & `.github/workflows/auto-intake.yml` — Automated Issue-to-PR pipeline (secret scan, Markdown formatting, `<!-- AUTO:... -->` index updates, `npm run verify`, and PR creation). Requires repo Actions setting `can_approve_pull_request_reviews=true`.
+- `.github/workflows/verify.yml` — Runs `npm run verify` on every push and Pull Request.
 
 ## Editorial & Security Guardrails
 
