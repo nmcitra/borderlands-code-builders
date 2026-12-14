@@ -11,7 +11,7 @@
   "author": "NMCITRA.org (New Mexico Cyber Intelligence & Threat Response Alliance)",
   "license": "MIT",
   "scripts": {
-    "dev": "python3 -m http.server 3000 --directory site",
+    "dev": "node scripts/dev-server.mjs",
     "verify": "node scripts/verify.mjs"
   }
 }

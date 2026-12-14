@@ -23,11 +23,15 @@ const requiredFiles = [
   "tips-and-howtos/README.md",
   "tips-and-howtos/safe-ai-coding-checklist.md",
   "starter-kits/README.md",
+  "site/favicon.ico",
   "site/index.html",
   "site/locations.html",
   "site/styles.css",
   "site/app.js",
   "site/llms.txt",
+  "site/assets/bcb-symbol.svg",
+  "site/assets/bcb-icon.png",
+  "site/assets/apple-touch-icon.png",
   "site/assets/avatar.png",
   "site/assets/nmcitra-logo-dark.png",
   "site/assets/nmcitra-logo-light.png",
@@ -70,9 +74,12 @@ for (const key of new Set(i18nKeys)) {
   }
 }
 
-// Verify aspirational locations moved to /locations and NOT cluttering homepage
+// Verify aspirational locations moved to /locations and zero workforce boilerplate on public pages
 if (homeHtml.includes("Ciudad Juárez") || homeHtml.includes("Three Dots on the Map")) {
   throw new Error("Aspirational locations or 3-dot map still present on homepage");
+}
+if (homeHtml.toLowerCase().includes("workforce") || locHtml.toLowerCase().includes("workforce")) {
+  throw new Error("Found removed workforce initiative phrasing in public site HTML");
 }
 for (const mustHaveLoc of ["Las Cruces", "Albuquerque", "El Paso", "Ciudad Juárez"]) {
   if (!locHtml.includes(mustHaveLoc)) {

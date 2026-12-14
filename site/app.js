@@ -1,40 +1,54 @@
 const I18N = {
   en: {
-    nav_event: "Jan 6 Meetup",
+    status_text: "Next meetup is Jan. 6, 2027",
+    status_rsvp: "RSVP",
+    nav_meetups: "Meetups",
     nav_locations: "Locations",
+    nav_about: "About",
     nav_rsvp: "RSVP ↗",
     hero_title: "Build Real Projects With Any AI Tool.",
     hero_lead:
-      "Tips, tricks, and practical how-tos from beginners to advanced. Free community meetups in Las Cruces and online.",
+      "Walk away with practical AI tips, working workflows, and local builders to trade notes with. Free for first-time beginners and experienced developers alike.",
     hero_cta_primary: "RSVP Free · Jan 6 at NMSU ↗",
-    s1_eyebrow: "Session #01 · Las Cruces",
-    s1_heading: "Jan 6 Kickoff at NMSU",
+    s1_eyebrow: "Next Meetup · Las Cruces",
+    s1_heading: "Jan. 6 Kickoff at NMSU",
     s1_card_title: "Build Real Projects with Any AI Tool",
     tools_eyebrow: "Any AI Tool · All Levels",
     tools_heading: "Bring Whatever You Build With",
     compact_title: "Local Tables + Year-Round ChileSec Slack",
     compact_desc:
-      "We pair hands-on campus sessions with daily tips and how-to threads in the ChileSec Community Slack alongside sister group Claude Code ABQ. Your Slack invite arrives automatically when you RSVP on Luma.",
+      "Hands-on campus sessions backed by daily tips and how-to threads in the ChileSec Slack alongside sister group Claude Code ABQ. Your Slack invite arrives automatically when you RSVP on Luma.",
+    about_eyebrow: "About",
+    about_heading: "Honest Building, Zero Vendor Lock-In",
+    about_body:
+      "Borderlands Code Builders brings students, working developers, small-business owners, and curious newcomers around the same table to share what actually works with AI tools and what breaks. No slideware, no sales pitches, and no loyalty to a single company's tool.",
     loc_title: "Locations & Regional Chapters",
     loc_lead:
-      "Online collaboration spans the entire Borderlands today in the ChileSec Community Slack, with in-person tables hosted where local co-stewards are active."
+      "Online collaboration spans the entire Borderlands today in the ChileSec Slack, with in-person tables hosted wherever local co-organizers are active."
   },
   es: {
-    nav_event: "Reunión 6 Ene",
+    status_text: "Próxima reunión: 6 de ene. de 2027",
+    status_rsvp: "Registro",
+    nav_meetups: "Reuniones",
     nav_locations: "Ubicaciones",
+    nav_about: "Acerca de",
     nav_rsvp: "Registro ↗",
     hero_title: "Construye Proyectos Reales Con Cualquier Herramienta de IA.",
     hero_lead:
-      "Consejos, trucos y guías prácticas desde principiantes hasta avanzados. Reuniones gratuitas en Las Cruces y en línea.",
+      "Llévate consejos prácticos de IA, flujos de trabajo reales y vecinos con quienes compartir trucos. Gratis para principiantes y desarrolladores con experiencia.",
     hero_cta_primary: "Registro Gratis · 6 Ene en NMSU ↗",
-    s1_eyebrow: "Sesión #01 · Las Cruces",
+    s1_eyebrow: "Próxima Reunión · Las Cruces",
     s1_heading: "Inicio el 6 de Enero en NMSU",
     s1_card_title: "Construye Proyectos Reales con Cualquier Herramienta de IA",
     tools_eyebrow: "Cualquier Herramienta de IA · Todos los Niveles",
     tools_heading: "Trae la Herramienta con la que Construyes",
     compact_title: "Mesas Locales + Slack de ChileSec Todo el Año",
     compact_desc:
-      "Combinamos sesiones prácticas en el campus con hilos diarios de consejos en el Slack de ChileSec junto a Claude Code ABQ. Recibirás la invitación a Slack automáticamente al registrarte en Luma.",
+      "Sesiones prácticas en el campus combinadas con hilos diarios de consejos en el Slack de ChileSec junto a Claude Code ABQ. Recibirás la invitación a Slack automáticamente al registrarte en Luma.",
+    about_eyebrow: "Acerca de",
+    about_heading: "Práctica Honesta, Sin Ataduras a Una Marca",
+    about_body:
+      "Borderlands Code Builders reúne a estudiantes, desarrolladores, emprendedores y personas curiosas en la misma mesa para compartir lo que realmente funciona con herramientas de IA y lo que falla. Sin ventas ni compromiso con una sola empresa.",
     loc_title: "Ubicaciones y Capítulos Regionales",
     loc_lead:
       "La colaboración en línea abarca toda la región fronteriza hoy en el Slack de ChileSec, con mesas presenciales donde hay co-organizadores locales activos."
@@ -56,17 +70,17 @@ function downloadSession01Ics() {
   const icsLines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//NMCITRA.org//Borderlands Code Builders//EN",
+    "PRODID:-//Borderlands Code Builders//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
-    "UID:bcb-session-01-20270106@nmcitra.org",
+    "UID:bcb-session-01-20270106@borderlandscode.org",
     "DTSTAMP:20261214T030000Z",
     "DTSTART:20270106T230000Z",
     "DTEND:20270107T010000Z",
     "SUMMARY:Borderlands Code Builders #01: Build Real Projects with Any AI Tool",
     "LOCATION:NMSU Hardman & Jacobs Building Room 206\\, 2902 McFie Circle\\, Las Cruces\\, NM 88003",
-    "DESCRIPTION:Hosted by NMCITRA.org. Tips\\, tricks\\, and practical how-tos for building with any AI tool — beginners to advanced. RSVP & updates: https://lu.ma/pgav3n52",
+    "DESCRIPTION:Practical tips\\, live walkthroughs\\, and honest comparisons for building with any AI tool. Beginners to advanced. RSVP: https://lu.ma/pgav3n52",
     "URL:https://lu.ma/pgav3n52",
     "END:VEVENT",
     "END:VCALENDAR"

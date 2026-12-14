@@ -3,28 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Borderlands Code Builders · Hosted by NMCITRA.org</title>
+  <title>Borderlands Code Builders · Build Real Projects With Any AI Tool</title>
   <meta
     name="description"
-    content="Hosted by NMCITRA.org. Build real projects with any AI tool in Las Cruces and online. Tips, tricks, and practical how-tos from beginners to advanced."
+    content="Build real projects with any AI tool in Las Cruces and online. Practical tips, live walkthroughs, and honest tool comparisons for beginners and experienced developers."
   />
   <link rel="canonical" href="https://borderlandscode.org/" />
   <meta property="og:url" content="https://borderlandscode.org/" />
-  <meta property="og:title" content="Borderlands Code Builders · Hosted by NMCITRA.org" />
+  <meta property="og:title" content="Borderlands Code Builders · Build Real Projects With Any AI Tool" />
   <meta
     property="og:description"
-    content="Build real projects with any AI tool. Tips, tricks, and practical how-tos from beginners to advanced."
+    content="Leave with practical AI workflows, honest tool comparisons, and local builders to trade tips with. Free for beginners and experienced devs."
   />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://borderlandscode.org/assets/og-card.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Borderlands Code Builders · Hosted by NMCITRA.org" />
+  <meta name="twitter:title" content="Borderlands Code Builders · Build Real Projects With Any AI Tool" />
   <meta
     name="twitter:description"
-    content="Tips, tricks, and practical how-tos for building with any AI tool. Beginners to advanced. Hosted by NMCITRA.org."
+    content="Tips, tricks, and practical how-tos for building real projects with any AI tool. Beginners to advanced."
   />
   <meta name="twitter:image" content="https://borderlandscode.org/assets/og-card.jpg" />
-  <link rel="icon" type="image/png" href="/assets/nmcitra-logo-dark.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/assets/bcb-symbol.svg" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="/styles.css" />
   <script type="application/ld+json">
   {
@@ -34,7 +36,7 @@
         "@type": "Organization",
         "name": "Borderlands Code Builders",
         "url": "https://borderlandscode.org",
-        "logo": "https://borderlandscode.org/assets/nmcitra-logo-light.png",
+        "logo": "https://borderlandscode.org/assets/bcb-icon.png",
         "parentOrganization": {
           "@type": "NGO",
           "name": "New Mexico Cyber Intelligence & Threat Response Alliance (NMCITRA)",
@@ -78,26 +80,27 @@
   </script>
 </head>
 <body>
-  <!-- Minimal Status Header: Hosted By only -->
-  <div class="host-bar">
-    <div class="container host-bar-inner">
-      <a href="https://nmcitra.org" target="_blank" rel="noopener" class="host-pill">
-        <img src="/assets/nmcitra-logo-dark.png" alt="NMCITRA seal" />
-        <span>Hosted by <strong>NMCITRA.org</strong></span>
-      </a>
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <div class="container status-bar-inner">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span data-i18n="status_text">Next meetup is Jan. 6, 2027</span>
+      <span aria-hidden="true">-</span>
+      <a href="https://lu.ma/pgav3n52" target="_blank" rel="noopener" class="status-rsvp-link" data-i18n="status_rsvp">RSVP</a>
     </div>
   </div>
 
-  <!-- Main Navigation: 2 links + ES/EN + RSVP -->
+  <!-- Main Navigation: Meetups · Locations · About + ES/EN + RSVP -->
   <header class="site-header">
     <div class="container nav-inner">
       <a href="/" class="brand">
-        <img src="/assets/nmcitra-logo-dark.png" alt="NMCITRA seal" class="brand-logo" />
+        <img src="/assets/bcb-symbol.svg" alt="Borderlands Code Builders symbol" class="brand-symbol" />
         <span>Borderlands Code Builders</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#session-01" data-i18n="nav_event">Jan 6 Meetup</a>
+        <a href="#meetups" data-i18n="nav_meetups">Meetups</a>
         <a href="/locations" data-i18n="nav_locations">Locations</a>
+        <a href="#about" data-i18n="nav_about">About</a>
       </nav>
       <div class="nav-actions">
         <button type="button" id="langToggle" class="lang-toggle" aria-label="Switch language">ES / EN</button>
@@ -109,12 +112,12 @@
   </header>
 
   <main>
-    <!-- Low-Cognitive-Load Hero -->
+    <!-- Spacious, Audience-Friendly Hero -->
     <section class="hero">
       <div class="container">
         <h1 data-i18n="hero_title">Build Real Projects With Any AI Tool.</h1>
         <p class="hero-lead" data-i18n="hero_lead">
-          Tips, tricks, and practical how-tos from beginners to advanced. Free community meetups in Las Cruces and online.
+          Walk away with practical AI tips, working workflows, and local builders to trade notes with. Free for first-time beginners and experienced developers alike.
         </p>
         <div class="hero-ctas">
           <a href="https://lu.ma/pgav3n52" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="hero_cta_primary">
@@ -124,16 +127,16 @@
       </div>
     </section>
 
-    <!-- Session #01 Showcase -->
-    <section id="session-01">
+    <!-- Meetups / Session #01 Showcase -->
+    <section id="meetups">
       <div class="container">
-        <div class="section-eyebrow" data-i18n="s1_eyebrow">Session #01 · Las Cruces</div>
-        <h2 class="section-title" data-i18n="s1_heading">Jan 6 Kickoff at NMSU</h2>
+        <div class="section-eyebrow" data-i18n="s1_eyebrow">Next Meetup · Las Cruces</div>
+        <h2 class="section-title" data-i18n="s1_heading">Jan. 6 Kickoff at NMSU</h2>
 
         <div class="event-showcase">
           <img
             src="/assets/session-01.jpg"
-            alt="Borderlands Code Builders Session #01 on Jan 6, 2027 at NMSU Hardman and Jacobs Room 206 — Hosted by NMCITRA.org"
+            alt="Borderlands Code Builders Session #01 on Jan 6, 2027 at NMSU Hardman and Jacobs Room 206"
             class="event-poster"
           />
           <div class="event-details">
@@ -160,7 +163,7 @@
 
             <ul class="agenda-list">
               <li><b>Tips, Tricks &amp; How-Tos:</b> Practical walkthroughs for setting up projects and getting unstuck.</li>
-              <li><b>Side-by-Side Comparisons:</b> Watch the same task solved in Claude Code, ChatGPT, Cursor, Antigravity, and local models.</li>
+              <li><b>Side-by-Side Comparisons:</b> See the same task solved in Claude Code, ChatGPT, Cursor, Antigravity, and local models.</li>
               <li><b>Safe Building Habits:</b> Honest lessons on common AI mistakes and keeping keys and data safe.</li>
               <li><b>Beginner Corner:</b> Brand new? Sit with local mentors and build at your own pace.</li>
             </ul>
@@ -183,13 +186,13 @@
       </div>
     </section>
 
-    <!-- Any AI Tool — Plain English + Sparing Line Icons -->
+    <!-- Any AI Tool + Compact ChileSec Slack Bar -->
     <section id="tools">
       <div class="container">
         <div class="section-eyebrow" data-i18n="tools_eyebrow">Any AI Tool · All Levels</div>
         <h2 class="section-title" data-i18n="tools_heading">Bring Whatever You Build With</h2>
 
-        <div class="cards-4" style="margin-bottom: 24px;">
+        <div class="cards-4">
           <article class="tool-card">
             <div>
               <div class="tool-card-top">
@@ -258,7 +261,6 @@
           </article>
         </div>
 
-        <!-- Compact Consolidated Bar: Local Tables + ChileSec Slack + GitHub Commons -->
         <div class="compact-community-bar" id="community">
           <div>
             <h3>
@@ -271,7 +273,7 @@
               <span data-i18n="compact_title">Local Tables + Year-Round ChileSec Slack</span>
             </h3>
             <p data-i18n="compact_desc">
-              We pair hands-on campus sessions with daily tips and how-to threads in the ChileSec Community Slack alongside sister group Claude Code ABQ. Your Slack invite arrives automatically when you RSVP on Luma.
+              Hands-on campus sessions backed by daily tips and how-to threads in the ChileSec Slack alongside sister group Claude Code ABQ. Your Slack invite arrives automatically when you RSVP on Luma.
             </p>
           </div>
           <div class="compact-actions">
@@ -296,75 +298,66 @@
       </div>
     </section>
 
-    <!-- Hosted by NMCITRA.org with Official Seal -->
-    <section id="host" style="border-bottom: none;">
+    <!-- About Section (Minimal NMCITRA Seal Placement) -->
+    <section id="about" style="border-bottom: none;">
       <div class="container">
-        <div class="steward-box">
-          <img
-            src="/assets/nmcitra-logo-dark.png"
-            alt="New Mexico Cyber Intelligence & Threat Response Alliance official seal"
-            class="steward-seal"
-          />
+        <div class="about-box">
           <div>
-            <div class="section-eyebrow">501(c)(3) Community &amp; Workforce Initiative</div>
-            <h2>Hosted by NMCITRA.org</h2>
-            <p>
-              Stewarded by the <strong>New Mexico Cyber Intelligence &amp; Threat Response Alliance (<a href="https://nmcitra.org" target="_blank" rel="noopener" style="color: var(--rust-text); text-decoration: underline;">NMCITRA.org</a>)</strong>, a neutral nonprofit hub helping students, small businesses, and developers build practically and safely with AI.
+            <div class="section-eyebrow" data-i18n="about_eyebrow">About</div>
+            <h2 data-i18n="about_heading">Honest Building, Zero Vendor Lock-In</h2>
+            <p data-i18n="about_body">
+              Borderlands Code Builders brings students, working developers, small-business owners, and curious newcomers around the same table to share what actually works with AI tools and what breaks. No slideware, no sales pitches, and no loyalty to a single company's tool.
             </p>
           </div>
-          <div>
-            <a href="https://nmcitra.org" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
-              About NMCITRA.org ↗
-            </a>
+
+          <div class="host-note-card">
+            <img
+              src="/assets/nmcitra-logo-dark.png"
+              alt="NMCITRA seal"
+              class="nmcitra-seal-minimal"
+            />
+            <div>
+              <strong>Hosted by <a href="https://nmcitra.org" target="_blank" rel="noopener">NMCITRA.org</a></strong>
+              <span>Supported by the New Mexico Cyber Intelligence &amp; Threat Response Alliance (501(c)(3)) to keep sessions free, open, and security-minded.</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Classy Multi-Column Architectural Footer with Full Site Navigation -->
+  <!-- Clean Architectural Footer with Site Navigation -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-identity">
           <a href="/" class="footer-brand-lockup">
-            <img src="/assets/nmcitra-logo-dark.png" alt="NMCITRA official seal" />
+            <img src="/assets/bcb-symbol.svg" alt="Borderlands Code Builders symbol" />
             <span>Borderlands Code Builders</span>
           </a>
           <p class="footer-tagline">
-            Practical tips, tricks, and live how-tos for building real projects with any AI tool — from first-time beginners to experienced engineers.
+            Practical tips, live walkthroughs, and honest comparisons for building real projects with any AI tool.
           </p>
-          <span class="footer-steward-note">Hosted by NMCITRA.org · 501(c)(3) Nonprofit</span>
         </div>
 
         <nav class="footer-col" aria-label="Footer Site Navigation">
-          <h4>Site Navigation</h4>
+          <h4>Navigation</h4>
           <ul class="footer-nav-list">
             <li><a href="/">Home</a></li>
-            <li><a href="/#session-01">Jan 6 Meetup (NMSU)</a></li>
-            <li><a href="/#tools">Any AI Tool Guide</a></li>
-            <li><a href="/locations">Locations &amp; Chapters</a></li>
+            <li><a href="/#meetups">Meetups</a></li>
+            <li><a href="/locations">Locations</a></li>
+            <li><a href="/#about">About</a></li>
             <li><a href="https://lu.ma/borderlands-code-builders" target="_blank" rel="noopener">Luma Calendar ↗</a></li>
           </ul>
         </nav>
 
-        <nav class="footer-col" aria-label="Footer Community Engagement">
+        <nav class="footer-col" aria-label="Footer Community">
           <h4>Get Involved</h4>
           <ul class="footer-nav-list">
-            <li><a href="https://lu.ma/pgav3n52" target="_blank" rel="noopener">RSVP for Session #01 ↗</a></li>
-            <li><a href="https://github.com/nmcitra/borderlands-code-builders/issues/new?template=01-propose-demo.yml" target="_blank" rel="noopener">Propose a 10-Min Demo ↗</a></li>
-            <li><a href="https://github.com/nmcitra/borderlands-code-builders/issues/new?template=02-share-tip.yml" target="_blank" rel="noopener">Submit a Tip or How-To ↗</a></li>
-            <li><a href="https://github.com/nmcitra/borderlands-code-builders/issues/new?template=03-request-topic.yml" target="_blank" rel="noopener">Request a Beginner Topic ↗</a></li>
-            <li><a href="https://github.com/nmcitra/borderlands-code-builders/blob/main/tips-and-howtos/safe-ai-coding-checklist.md" target="_blank" rel="noopener">Safe AI Coding Checklist ↗</a></li>
-          </ul>
-        </nav>
-
-        <nav class="footer-col" aria-label="Footer Ecosystem">
-          <h4>Ecosystem</h4>
-          <ul class="footer-nav-list">
-            <li><a href="https://nmcitra.org" target="_blank" rel="noopener">NMCITRA.org (Host) ↗</a></li>
-            <li><a href="https://claudeabq.dev" target="_blank" rel="noopener">Claude Code ABQ (Sister) ↗</a></li>
-            <li><a href="https://github.com/nmcitra/borderlands-code-builders" target="_blank" rel="noopener">GitHub Repository ↗</a></li>
+            <li><a href="https://lu.ma/pgav3n52" target="_blank" rel="noopener">RSVP for Jan. 6 ↗</a></li>
+            <li><a href="https://github.com/nmcitra/borderlands-code-builders/issues/new?template=01-propose-demo.yml" target="_blank" rel="noopener">Propose a Demo ↗</a></li>
+            <li><a href="https://github.com/nmcitra/borderlands-code-builders/issues/new?template=02-share-tip.yml" target="_blank" rel="noopener">Share a Tip ↗</a></li>
+            <li><a href="https://github.com/nmcitra/borderlands-code-builders" target="_blank" rel="noopener">GitHub Repo ↗</a></li>
             <li><a href="https://github.com/nmcitra/borderlands-code-builders/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of Conduct ↗</a></li>
           </ul>
         </nav>
@@ -372,10 +365,11 @@
 
       <div class="footer-bottom">
         <div>
-          © 2026–2027 New Mexico Cyber Intelligence &amp; Threat Response Alliance (<a href="https://nmcitra.org" target="_blank" rel="noopener" style="color: var(--text-muted);">NMCITRA.org</a>) · Las Cruces, NM
+          Borderlands Code Builders · Hosted by <a href="https://nmcitra.org" target="_blank" rel="noopener">NMCITRA.org</a> · Las Cruces, NM
         </div>
         <div class="footer-bottom-links">
-          <a href="https://github.com/nmcitra/borderlands-code-builders" target="_blank" rel="noopener">Open Source (MIT)</a>
+          <a href="https://claudeabq.dev" target="_blank" rel="noopener">Claude Code ABQ</a>
+          <a href="https://github.com/nmcitra/borderlands-code-builders" target="_blank" rel="noopener">MIT Open Source</a>
           <a href="/llms.txt">llms.txt</a>
         </div>
       </div>

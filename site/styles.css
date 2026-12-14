@@ -2,21 +2,21 @@
   --bg: #0b0d11;
   --bg-elevated: #11151d;
   --bg-card: #151a23;
-  --bg-card-hover: #1b212d;
+  --bg-card-hover: #1b222e;
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.14);
-  --border-accent: rgba(168, 63, 24, 0.48);
+  --border-accent: rgba(168, 63, 24, 0.44);
   --text: #f7f4ef;
   --text-muted: #aeb8c7;
-  --text-dim: #748094;
+  --text-dim: #7c8799;
   --rust: #a83f18;
   --rust-hover: #c04a1e;
   --rust-text: #d6683c;
-  --rust-soft: rgba(168, 63, 24, 0.16);
+  --rust-soft: rgba(168, 63, 24, 0.15);
   --green: #34d399;
   --green-soft: rgba(52, 211, 153, 0.12);
-  --max-w: 1060px;
-  --radius: 16px;
+  --max-w: 1100px;
+  --radius: 18px;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 }
@@ -32,7 +32,7 @@ html {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  line-height: 1.6;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -57,10 +57,10 @@ img {
   width: 100%;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 36px;
 }
 
-/* Inline SVG Icon Utility (sparingly used) */
+/* Sparing Inline SVG Icons */
 .icon {
   width: 18px;
   height: 18px;
@@ -76,45 +76,43 @@ img {
   color: var(--rust-text);
 }
 
-/* Minimal Status Header: Hosted by NMCITRA.org only */
-.host-bar {
-  background: #07090c;
+/* Status Bar: Next meetup is Jan. 6, 2027 - RSVP */
+.status-bar {
+  background: #080a0e;
   border-bottom: 1px solid var(--border);
-  font-size: 0.81rem;
-  padding: 8px 0;
+  padding: 10px 0;
+  font-size: 0.85rem;
 }
 
-.host-bar-inner {
+.status-bar-inner {
   display: flex;
   align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text-muted);
 }
 
-.host-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-family: var(--font-mono);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--text-muted);
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+}
+
+.status-rsvp-link {
+  color: var(--rust-text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   transition: color 0.15s;
 }
 
-.host-pill:hover {
-  color: #fff;
+.status-rsvp-link:hover {
+  color: #f08a62;
 }
 
-.host-pill img {
-  width: 21px;
-  height: 21px;
-  object-fit: contain;
-}
-
-.host-pill strong {
-  color: #fff;
-}
-
-/* Main Navigation (max 3 items + ES/EN + RSVP) */
+/* Main Navigation: Meetups · Locations · About + ES/EN + RSVP */
 .site-header {
   position: sticky;
   top: 0;
@@ -129,30 +127,30 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 66px;
-  gap: 16px;
+  height: 74px;
+  gap: 20px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 13px;
   font-weight: 800;
-  font-size: 1.03rem;
-  letter-spacing: -0.01em;
+  font-size: 1.04rem;
+  letter-spacing: -0.015em;
 }
 
-.brand-logo {
-  width: 36px;
-  height: 36px;
-  object-fit: contain;
+.brand-symbol {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
-  font-size: 0.92rem;
+  gap: 34px;
+  font-size: 0.94rem;
   font-weight: 500;
   color: var(--text-muted);
 }
@@ -165,7 +163,7 @@ img {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .lang-toggle {
@@ -173,7 +171,7 @@ img {
   color: var(--text-muted);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 7px 11px;
+  padding: 7px 12px;
   font-family: var(--font-mono);
   font-size: 0.77rem;
   font-weight: 700;
@@ -192,10 +190,10 @@ img {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 22px;
+  padding: 13px 24px;
   border-radius: 10px;
   font-weight: 700;
-  font-size: 0.94rem;
+  font-size: 0.95rem;
   cursor: pointer;
   border: 1px solid transparent;
   transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
@@ -206,8 +204,8 @@ img {
 }
 
 .btn-sm {
-  padding: 8px 15px;
-  font-size: 0.85rem;
+  padding: 9px 16px;
+  font-size: 0.86rem;
 }
 
 .btn-primary {
@@ -231,12 +229,12 @@ img {
   border-color: rgba(255, 255, 255, 0.26);
 }
 
-/* Low-Cognitive-Load Hero */
+/* Spacious Hero */
 .hero {
   position: relative;
-  padding: 102px 0 92px;
+  padding: 128px 0 116px;
   background-image:
-    linear-gradient(180deg, rgba(11, 13, 17, 0.74) 0%, rgba(11, 13, 17, 0.85) 70%, var(--bg) 100%),
+    linear-gradient(180deg, rgba(11, 13, 17, 0.74) 0%, rgba(11, 13, 17, 0.86) 72%, var(--bg) 100%),
     url("/assets/organ-mountains.jpg");
   background-size: cover;
   background-position: center 62%;
@@ -244,41 +242,42 @@ img {
 }
 
 .page-hero {
-  padding: 68px 0 54px;
+  padding: 88px 0 72px;
   background: linear-gradient(180deg, rgba(168, 63, 24, 0.08) 0%, var(--bg) 100%);
   border-bottom: 1px solid var(--border);
 }
 
 .hero h1,
 .page-hero h1 {
-  font-size: clamp(2.4rem, 5vw, 3.85rem);
+  font-size: clamp(2.45rem, 5vw, 3.9rem);
   line-height: 1.08;
   letter-spacing: -0.025em;
-  margin: 0 0 18px;
-  max-width: 700px;
+  margin: 0 0 22px;
+  max-width: 720px;
 }
 
 .page-hero h1 {
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
 }
 
 .hero-lead {
-  font-size: clamp(1.06rem, 1.85vw, 1.22rem);
+  font-size: clamp(1.08rem, 1.85vw, 1.24rem);
   color: #cfd7e3;
-  max-width: 540px;
-  margin: 0 0 30px;
+  max-width: 580px;
+  margin: 0 0 36px;
+  line-height: 1.65;
 }
 
 .hero-ctas {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
-/* Sections */
+/* Generous Section Breathing Space */
 section {
-  padding: 68px 0;
+  padding: 96px 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -286,35 +285,35 @@ section {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--rust-text);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .section-title {
-  font-size: clamp(1.65rem, 2.9vw, 2.25rem);
+  font-size: clamp(1.7rem, 2.9vw, 2.3rem);
   letter-spacing: -0.02em;
-  line-height: 1.18;
-  margin: 0 0 14px;
+  line-height: 1.2;
+  margin: 0 0 28px;
 }
 
 .section-desc {
   color: var(--text-muted);
-  font-size: 1.02rem;
-  max-width: 620px;
-  margin: 0 0 30px;
+  font-size: 1.03rem;
+  max-width: 640px;
+  margin: -14px 0 38px;
 }
 
 /* Session #01 Showcase */
 .event-showcase {
   display: grid;
-  grid-template-columns: 330px 1fr;
-  gap: 32px;
+  grid-template-columns: 340px 1fr;
+  gap: 44px;
   background: var(--bg-card);
   border: 1px solid var(--border-accent);
-  border-radius: 18px;
-  padding: 26px;
+  border-radius: 20px;
+  padding: 40px;
   align-items: center;
 }
 
@@ -324,47 +323,47 @@ section {
 }
 
 .event-details h3 {
-  font-size: clamp(1.35rem, 2.3vw, 1.78rem);
-  margin: 0 0 14px;
-  line-height: 1.22;
+  font-size: clamp(1.4rem, 2.3vw, 1.8rem);
+  margin: 0 0 18px;
+  line-height: 1.24;
 }
 
 .event-location-box {
-  background: rgba(11, 13, 17, 0.62);
+  background: rgba(11, 13, 17, 0.65);
   border: 1px solid var(--border);
-  border-radius: 11px;
-  padding: 13px 16px;
-  margin: 0 0 18px;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin: 0 0 24px;
   display: grid;
-  gap: 6px;
-  font-size: 0.93rem;
+  gap: 9px;
+  font-size: 0.94rem;
 }
 
 .event-meta-line {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
 }
 
 .event-meta-line.date {
   color: var(--green);
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 0.84rem;
+  font-size: 0.85rem;
 }
 
 .agenda-list {
   list-style: none;
   padding: 0;
-  margin: 0 0 22px;
+  margin: 0 0 28px;
   display: grid;
-  gap: 8px;
+  gap: 12px;
 }
 
 .agenda-list li {
-  font-size: 0.93rem;
+  font-size: 0.95rem;
   color: var(--text-muted);
-  padding-left: 16px;
+  padding-left: 18px;
   position: relative;
 }
 
@@ -380,18 +379,19 @@ section {
   color: var(--text);
 }
 
-/* AI Tools Cards (with subtle line icons) */
+/* AI Tools Cards */
 .cards-4 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 22px;
+  margin-bottom: 34px;
 }
 
 .tool-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 22px;
+  padding: 30px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -401,15 +401,15 @@ section {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: 18px;
 }
 
 .tool-icon-box {
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
   background: var(--rust-soft);
-  border: 1px solid rgba(168, 63, 24, 0.32);
+  border: 1px solid rgba(168, 63, 24, 0.3);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -426,47 +426,48 @@ section {
 }
 
 .tool-card h3 {
-  margin: 0 0 8px;
-  font-size: 1.12rem;
+  margin: 0 0 10px;
+  font-size: 1.15rem;
 }
 
 .tool-card p {
   color: var(--text-muted);
-  font-size: 0.91rem;
-  margin: 0 0 14px;
+  font-size: 0.93rem;
+  margin: 0 0 20px;
+  line-height: 1.6;
 }
 
 .tool-examples {
   font-family: var(--font-mono);
   font-size: 0.76rem;
-  color: #e2a48b;
-  padding-top: 11px;
+  color: #dfa38a;
+  padding-top: 14px;
   border-top: 1px solid var(--border);
 }
 
-/* Compact Consolidated Strip: ChileSec Slack + Local Tables + GitHub Commons */
+/* Compact Consolidated Strip: Local Tables + ChileSec Slack */
 .compact-community-bar {
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 24px 28px;
+  padding: 34px 38px;
   display: grid;
   grid-template-columns: 1.45fr auto;
-  gap: 24px;
+  gap: 28px;
   align-items: center;
 }
 
 .compact-community-bar h3 {
-  margin: 0 0 6px;
-  font-size: 1.18rem;
+  margin: 0 0 8px;
+  font-size: 1.2rem;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
 }
 
 .compact-community-bar p {
   margin: 0;
-  font-size: 0.93rem;
+  font-size: 0.95rem;
   color: var(--text-muted);
   max-width: 620px;
 }
@@ -474,51 +475,83 @@ section {
 .compact-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
 }
 
-/* NMCITRA Steward Card */
-.steward-box {
-  background: linear-gradient(135deg, rgba(168, 63, 24, 0.13), rgba(17, 21, 29, 0.96));
-  border: 1px solid var(--border-accent);
-  border-radius: 18px;
-  padding: 30px 32px;
+/* About Section — Minimal, Quiet NMCITRA Attribution */
+.about-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 40px 44px;
   display: grid;
-  grid-template-columns: 116px 1fr auto;
-  gap: 26px;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 40px;
   align-items: center;
 }
 
-.steward-seal {
-  width: 112px;
-  height: 112px;
-  object-fit: contain;
+.about-box h2 {
+  margin: 0 0 14px;
+  font-size: 1.7rem;
 }
 
-.steward-box h2 {
-  margin: 0 0 8px;
-  font-size: 1.55rem;
-}
-
-.steward-box p {
+.about-box p {
   margin: 0;
-  color: #cfd7e3;
+  color: var(--text-muted);
+  font-size: 0.97rem;
+  line-height: 1.7;
+}
+
+.host-note-card {
+  background: rgba(11, 13, 17, 0.65);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nmcitra-seal-minimal {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  flex-shrink: 0;
+  opacity: 0.92;
+}
+
+.host-note-card strong {
+  display: block;
   font-size: 0.95rem;
-  max-width: 580px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.host-note-card span {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.host-note-card a {
+  color: var(--rust-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Locations Page Cards (/locations) */
 .locations-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 24px;
 }
 
 .chapter-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 26px;
+  padding: 32px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -533,11 +566,11 @@ section {
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   width: fit-content;
 }
 
@@ -549,7 +582,7 @@ section {
 
 .status-badge.sister {
   background: var(--rust-soft);
-  color: #efb097;
+  color: #e8a78c;
   border: 1px solid var(--border-accent);
 }
 
@@ -560,37 +593,37 @@ section {
 }
 
 .chapter-card h3 {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   font-size: 1.35rem;
 }
 
 .chapter-card p {
-  margin: 0 0 18px;
+  margin: 0 0 22px;
   color: var(--text-muted);
   font-size: 0.94rem;
 }
 
 .chapter-meta {
-  font-size: 0.86rem;
+  font-size: 0.87rem;
   color: #dce3ee;
-  padding-top: 14px;
+  padding-top: 18px;
   border-top: 1px solid var(--border);
 }
 
-/* Classy Multi-Column Architectural Footer */
+/* Clean, Refined Footer */
 .site-footer {
-  background: #07090c;
-  border-top: 1px solid var(--border-strong);
-  padding: 64px 0 36px;
-  color: var(--text-muted);
+  background: #080a0e;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 72px 0 42px;
+  color: #8f9bad;
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1fr;
-  gap: 36px;
-  padding-bottom: 44px;
-  border-bottom: 1px solid var(--border);
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .footer-identity {
@@ -603,40 +636,34 @@ section {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: var(--text);
-  font-weight: 800;
-  font-size: 1.05rem;
+  color: #f3ede4;
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: -0.01em;
 }
 
 .footer-brand-lockup img {
-  width: 42px;
-  height: 42px;
-  object-fit: contain;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
 }
 
 .footer-tagline {
   margin: 0;
   font-size: 0.9rem;
-  color: var(--text-muted);
-  max-width: 300px;
-  line-height: 1.55;
-}
-
-.footer-steward-note {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--rust-text);
-  letter-spacing: 0.02em;
+  color: #8b97a9;
+  max-width: 320px;
+  line-height: 1.6;
 }
 
 .footer-col h4 {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--text);
+  color: #c97c5b;
 }
 
 .footer-nav-list {
@@ -644,67 +671,81 @@ section {
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 10px;
+  gap: 11px;
   font-size: 0.9rem;
 }
 
 .footer-nav-list a {
-  color: var(--text-muted);
+  color: #93a0b2;
   transition: color 0.15s;
 }
 
 .footer-nav-list a:hover {
-  color: #fff;
+  color: #f7f4ef;
 }
 
 .footer-bottom {
-  padding-top: 24px;
+  padding-top: 26px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 14px;
   font-size: 0.82rem;
-  color: var(--text-dim);
+  color: #6b7688;
+}
+
+.footer-bottom a {
+  color: #8f9bad;
+  transition: color 0.15s;
+}
+
+.footer-bottom a:hover {
+  color: #f7f4ef;
 }
 
 .footer-bottom-links {
   display: flex;
-  gap: 18px;
+  gap: 20px;
   flex-wrap: wrap;
 }
 
-.footer-bottom-links a:hover {
-  color: var(--text);
-}
-
-@media (max-width: 900px) {
+@media (max-width: 920px) {
+  .container {
+    padding: 0 24px;
+  }
   .event-showcase,
   .compact-community-bar,
-  .steward-box {
+  .about-box {
     grid-template-columns: 1fr;
+    padding: 30px;
   }
   .footer-grid {
     grid-template-columns: 1fr 1fr;
-  }
-  .steward-seal {
-    width: 88px;
-    height: 88px;
+    gap: 32px;
   }
   .event-poster {
     max-width: 340px;
   }
   .nav-links {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 680px) {
+  .nav-links {
     display: none;
   }
 }
 
-@media (max-width: 580px) {
+@media (max-width: 600px) {
+  section {
+    padding: 68px 0;
+  }
   .hero {
-    padding: 68px 0 60px;
+    padding: 84px 0 76px;
   }
   .footer-grid {
     grid-template-columns: 1fr;
-    gap: 28px;
   }
 }

@@ -1,6 +1,6 @@
 # Borderlands Code Builders
 
-> Hosted by NMCITRA.org (New Mexico Cyber Intelligence & Threat Response Alliance) as a 501(c)(3) community and workforce development initiative.
+> Hosted by NMCITRA.org (New Mexico Cyber Intelligence & Threat Response Alliance, 501(c)(3)).
 
 Borderlands Code Builders is a vendor-neutral AI coding community spanning the Paso del Norte Borderlands:
 - **Las Cruces, NM** — Active Node (in-person + virtual + async)
