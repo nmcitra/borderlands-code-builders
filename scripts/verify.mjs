@@ -41,7 +41,9 @@ const requiredFiles = [
   "site/assets/cover.jpg",
   "site/assets/og-card.jpg",
   "site/assets/session-01.jpg",
-  "site/assets/organ-mountains.jpg"
+  "site/assets/organ-mountains.jpg",
+  "site/assets/bg-desert-dusk.jpg",
+  "site/assets/bg-basalt-twilight.jpg"
 ];
 
 function fail(msg) {
@@ -229,6 +231,15 @@ for (const [label, txt] of [
 }
 
 // 8. Layout boundaries & security hygiene
+if (!homeHtml.includes("Manus")) {
+  fail("Missing Manus in site/index.html tools listing");
+}
+if (!homeHtml.includes("or any particular product")) {
+  fail("Missing updated About copy ('or any particular product') in site/index.html");
+}
+if (!homeHtml.includes("Best Ways to Prepare")) {
+  fail("Missing Best Ways to Prepare section in site/index.html");
+}
 if (homeHtml.includes("Ciudad Juárez") || homeHtml.includes("Three Dots on the Map")) {
   fail("Aspirational locations or 3-dot map still present on homepage");
 }

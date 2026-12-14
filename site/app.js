@@ -15,6 +15,21 @@ const I18N = {
     s1_eyebrow: "Next Meetup · Las Cruces",
     s1_heading: "Jan. 6 Kickoff at NMSU",
     s1_card_title: "Build Real Projects with Any AI Tool",
+    prep_eyebrow: "Before You Arrive",
+    prep_heading: "Best Ways to Prepare",
+    prep_note: "All Optional · Free Tiers Welcome",
+    prep_1_title: "Free GitHub Account",
+    prep_1_desc:
+      "Sign up at github.com so you can grab starter kits, save shared notes, and submit tips or demos.",
+    prep_2_title: "Any AI Tool Account",
+    prep_2_desc:
+      "Free accounts are completely fine. Log into Claude, ChatGPT, Gemini, Manus, Copilot, Cursor, or a local model.",
+    prep_3_title: "Laptop & Charger",
+    prep_3_desc:
+      "Bring whatever machine you like to build on. Browser-only works great, or bring your preferred code editor.",
+    prep_4_title: "One Small Idea to Try",
+    prep_4_desc:
+      "A quick script, simple webpage, workflow, or half-finished project you want to build or speed up.",
     tools_eyebrow: "Any AI Tool · All Levels",
     tools_heading: "Bring Whatever You Build With",
     compact_title: "Local Tables + Shared GitHub Hub",
@@ -23,10 +38,10 @@ const I18N = {
     about_eyebrow: "About",
     about_heading: "Honest Building, Zero Vendor Lock-In",
     about_body:
-      "Borderlands Code Builders brings students, working developers, small-business owners, and curious newcomers around the same table to share what actually works with AI tools and what breaks. No slideware, no sales pitches, and no loyalty to a single company's tool.",
+      "Borderlands Code Builders brings students, working developers, small-business owners, and curious newcomers around the same table to share what actually works with AI tools and what breaks. No slideware, no sales pitches, and no loyalty to a single company's tool or any particular product.",
     loc_title: "Locations & Regional Chapters",
     loc_lead:
-      "Online collaboration spans the entire Borderlands today through our GitHub hub and virtual sessions, with in-person tables hosted wherever local co-organizers are active."
+      "Open to builders across Las Cruces, the Borderlands, and anywhere else in New Mexico, West Texas, or Arizona through our shared GitHub hub, virtual sessions, and active local tables."
   },
   es: {
     status_text: "Próxima reunión: 6 de ene. de 2027",
@@ -42,6 +57,21 @@ const I18N = {
     s1_eyebrow: "Próxima Reunión · Las Cruces",
     s1_heading: "Inicio el 6 de Enero en NMSU",
     s1_card_title: "Construye Proyectos Reales con Cualquier Herramienta de IA",
+    prep_eyebrow: "Antes de Llegar",
+    prep_heading: "Cómo Prepararte Mejor",
+    prep_note: "Todo Opcional · Cuentas Gratis Bienvenidas",
+    prep_1_title: "Cuenta Gratis de GitHub",
+    prep_1_desc:
+      "Crea una cuenta en github.com para descargar guías base, guardar notas compartidas y proponer demos.",
+    prep_2_title: "Cuenta en Cualquier IA",
+    prep_2_desc:
+      "Las cuentas gratuitas funcionan perfecto. Entra a Claude, ChatGPT, Gemini, Manus, Copilot, Cursor o un modelo local.",
+    prep_3_title: "Laptop y Cargador",
+    prep_3_desc:
+      "Trae el equipo con el que construyas. Solo el navegador funciona bien, o trae tu editor de código favorito.",
+    prep_4_title: "Una Idea Pequeña",
+    prep_4_desc:
+      "Un script corto, página sencilla, flujo de trabajo o proyecto a medias que quieras avanzar.",
     tools_eyebrow: "Cualquier Herramienta de IA · Todos los Niveles",
     tools_heading: "Trae la Herramienta con la que Construyes",
     compact_title: "Mesas Locales + Repositorio en GitHub",
@@ -50,10 +80,10 @@ const I18N = {
     about_eyebrow: "Acerca de",
     about_heading: "Práctica Honesta, Sin Ataduras a Una Marca",
     about_body:
-      "Borderlands Code Builders reúne a estudiantes, desarrolladores, emprendedores y personas curiosas en la misma mesa para compartir lo que realmente funciona con herramientas de IA y lo que falla. Sin ventas ni compromiso con una sola empresa.",
+      "Borderlands Code Builders reúne a estudiantes, desarrolladores, emprendedores y personas curiosas en la misma mesa para compartir lo que realmente funciona con herramientas de IA y lo que falla. Sin ventas ni lealtad a la herramienta de una sola empresa ni a ningún producto en particular.",
     loc_title: "Ubicaciones y Capítulos Regionales",
     loc_lead:
-      "La colaboración en línea abarca toda la región fronteriza hoy mediante nuestro repositorio en GitHub y sesiones virtuales, con mesas presenciales donde hay co-organizadores locales activos."
+      "Abierto a constructores en Las Cruces, la región fronteriza y cualquier lugar de Nuevo México, el oeste de Texas o Arizona mediante nuestro repositorio en GitHub, sesiones virtuales y mesas locales activas."
   }
 };
 
