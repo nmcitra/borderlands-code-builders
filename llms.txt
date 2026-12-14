@@ -1,0 +1,24 @@
+# Borderlands Code Builders
+
+> Hosted by NMCITRA.org (New Mexico Cyber Intelligence & Threat Response Alliance) as a 501(c)(3) community and workforce development initiative.
+
+Borderlands Code Builders is a vendor-neutral AI coding community spanning the Paso del Norte Borderlands:
+- **Las Cruces, NM** — Active Node (in-person + virtual + async)
+- **El Paso, TX** — Future In-Person Node (active online today)
+- **Ciudad Juárez, CHIH** — Future In-Person Node (active online today)
+- **Sister Node:** Claude Code ABQ (Albuquerque, NM), connected via the ChileSec Community Slack.
+
+## Purpose
+Neighbors trading tips, tricks, and practical how-tos for building real projects with any AI coding tool (Claude Code, ChatGPT/Codex, Cursor, Antigravity, Windsurf, and local open models) — from complete beginners to advanced developers, paired with practical security habits.
+
+## Session #01 (Las Cruces Kickoff)
+- **Title:** Borderlands Code Builders #01: Build Real Projects with Any AI Tool
+- **When:** Wednesday, January 6, 2027 · 4:00 PM – 6:00 PM MST
+- **Where:** New Mexico State University (NMSU) Main Campus, Hardman and Jacobs Undergraduate Learning Center (2902 McFie Circle), Room 206, Las Cruces, NM 88003
+- **Cost:** Free and open to the public
+
+## Official Links
+- **Events & RSVP Calendar:** https://lu.ma/borderlands-code-builders
+- **Host Organization:** https://nmcitra.org
+- **Async Community Hallway:** ChileSec Community Slack
+- **Sister Community:** https://claudeabq.dev

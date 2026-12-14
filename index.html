@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Borderlands Code Builders · Hosted by NMCITRA.org</title>
+  <meta
+    name="description"
+    content="Hosted by NMCITRA.org. Build real projects with any AI tool across Las Cruces, El Paso, and Ciudad Juárez. Tips, tricks, and practical how-tos from beginners to advanced."
+  />
+  <meta property="og:title" content="Borderlands Code Builders · Hosted by NMCITRA.org" />
+  <meta
+    property="og:description"
+    content="Build real projects with any AI tool. Tips, tricks, and practical how-tos across Las Cruces (Live), El Paso (Next), and Ciudad Juárez (Next). Online in ChileSec Slack."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Borderlands Code Builders · Hosted by NMCITRA.org" />
+  <meta
+    name="twitter:description"
+    content="Tips, tricks, and practical how-tos for building with any AI tool. Beginners to advanced. Hosted by NMCITRA.org."
+  />
+  <meta name="twitter:image" content="/assets/og-card.png" />
+  <link rel="icon" type="image/png" href="/assets/avatar.png" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Borderlands Code Builders",
+        "parentOrganization": {
+          "@type": "NGO",
+          "name": "New Mexico Cyber Intelligence & Threat Response Alliance (NMCITRA)",
+          "url": "https://nmcitra.org"
+        },
+        "sameAs": [
+          "https://lu.ma/borderlands-code-builders",
+          "https://nmcitra.org"
+        ]
+      },
+      {
+        "@type": "Event",
+        "name": "Borderlands Code Builders #01: Build Real Projects with Any AI Tool",
+        "startDate": "2027-01-06T16:00:00-07:00",
+        "endDate": "2027-01-06T18:00:00-07:00",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "location": {
+          "@type": "Place",
+          "name": "NMSU Hardman and Jacobs Undergraduate Learning Center, Room 206",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "2902 McFie Circle, Room 206",
+            "addressLocality": "Las Cruces",
+            "addressRegion": "NM",
+            "postalCode": "88003",
+            "addressCountry": "US"
+          }
+        },
+        "organizer": {
+          "@type": "NGO",
+          "name": "NMCITRA.org",
+          "url": "https://nmcitra.org"
+        },
+        "isAccessibleForFree": true,
+        "url": "https://lu.ma/borderlands-code-builders"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- NMCITRA Host Provenance Bar -->
+  <div class="host-bar">
+    <div class="container host-bar-inner">
+      <a href="https://nmcitra.org" target="_blank" rel="noopener" class="host-pill">
+        <span>HOSTED BY <strong>NMCITRA.ORG</strong></span>
+        <span>· 501(c)(3) Community &amp; Workforce Development</span>
+      </a>
+      <div class="host-bar-links">
+        <a href="https://nmcitra.org" target="_blank" rel="noopener">About NMCITRA ↗</a>
+        <a href="#slack">ChileSec Community Slack</a>
+        <a href="https://claudeabq.dev" target="_blank" rel="noopener">Sister Node: Claude Code ABQ ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="/assets/avatar.png" alt="Borderlands Code Builders logo" class="brand-avatar" />
+        <div>
+          <span>Borderlands Code Builders</span>
+          <span class="brand-sub">HOSTED BY NMCITRA.ORG</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#corridor" data-i18n="nav_nodes">3-City Map</a>
+        <a href="#session-01" data-i18n="nav_event">Jan 6 Kickoff</a>
+        <a href="#tools" data-i18n="nav_tools">Any AI Tool</a>
+        <a href="#slack" data-i18n="nav_async">Async Slack</a>
+        <a href="#host" data-i18n="nav_host">NMCITRA</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" id="langToggle" class="lang-toggle" aria-label="Switch language">ES / EN</button>
+        <a href="https://lu.ma/borderlands-code-builders" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-i18n="nav_rsvp">
+          RSVP on Luma ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow-badge" data-i18n="hero_eyebrow">
+          Hosted by NMCITRA.org · Beginners to Advanced · Free Community Effort
+        </div>
+        <h1 data-i18n="hero_title">Build Real Projects With Any AI Tool.</h1>
+        <p class="hero-lead" data-i18n="hero_lead">
+          Neighbors across the Borderlands trading tips, tricks, and practical how-tos for building software with AI. First-time builders sit alongside working engineers. Zero sales pitches, zero vendor lock-in.
+        </p>
+        <div class="hero-ctas">
+          <a href="#session-01" class="btn btn-primary" data-i18n="hero_cta_primary">
+            Join Session #01 · Jan 6 at NMSU
+          </a>
+          <a href="https://lu.ma/borderlands-code-builders" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="hero_cta_luma">
+            Subscribe on Luma ↗
+          </a>
+        </div>
+
+        <div class="node-strip" role="group" aria-label="Corridor city status">
+          <button type="button" class="node-chip" data-select-node="lc">
+            <span class="dot-live"></span>
+            <strong>Las Cruces</strong>
+            <span style="color: var(--green);">(Live)</span>
+          </button>
+          <span class="node-sep">·</span>
+          <button type="button" class="node-chip future" data-select-node="ep">
+            <span class="dot-future"></span>
+            <span>El Paso (Future)</span>
+          </button>
+          <span class="node-sep">·</span>
+          <button type="button" class="node-chip future" data-select-node="cjz">
+            <span class="dot-future"></span>
+            <span>Ciudad Juárez (Future)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Session #01 Showcase -->
+    <section id="session-01">
+      <div class="container">
+        <div class="section-eyebrow" data-i18n="s1_eyebrow">Session #01 · Dot #1 Lights Up at NMSU</div>
+        <h2 class="section-title" data-i18n="s1_heading">Kickoff Meetup in Las Cruces</h2>
+        <p class="section-desc" data-i18n="s1_desc">
+          Hosted by NMCITRA.org on the New Mexico State University campus. Bring a laptop to follow along or show a tip, or walk in with your questions and see how builders use AI tools step by step.
+        </p>
+
+        <div class="event-showcase">
+          <img
+            src="/assets/session-01.png"
+            alt="Borderlands Code Builders Session #01 on Jan 6, 2027 at NMSU Hardman and Jacobs Room 206 — Hosted by NMCITRA.org"
+            class="event-poster"
+          />
+          <div class="event-details">
+            <div class="event-meta-row">
+              <span class="meta-tag host">HOSTED BY NMCITRA.ORG</span>
+              <span class="meta-tag">FREE &amp; OPEN TO ALL</span>
+              <span class="meta-tag">BEGINNERS → ADVANCED</span>
+            </div>
+            <h3>Borderlands Code Builders #01: Build Real Projects with Any AI Tool</h3>
+
+            <div class="event-location-box">
+              <strong>WEDNESDAY, JANUARY 6, 2027 · 4:00 PM – 6:00 PM MST</strong>
+              NMSU Main Campus · Hardman &amp; Jacobs Undergraduate Learning Center (2902 McFie Circle), <b>Room 206</b> · Las Cruces, NM
+            </div>
+
+            <div class="agenda-grid">
+              <div class="agenda-item">
+                <h4>Tips, Tricks &amp; How-Tos</h4>
+                <p>Step-by-step walkthroughs of how local builders set up projects, prompt clearly, and get unstuck.</p>
+              </div>
+              <div class="agenda-item">
+                <h4>Side-by-Side Comparisons</h4>
+                <p>Watch the same real task solved in Claude Code, ChatGPT/Codex, Cursor, Antigravity, and local models.</p>
+              </div>
+              <div class="agenda-item">
+                <h4>Safe &amp; Honest Building</h4>
+                <p>Real mistakes we hit, how we fixed them, and practical habits to keep your API keys and data safe.</p>
+              </div>
+              <div class="agenda-item">
+                <h4>Beginner Corner</h4>
+                <p>Brand new to coding with AI? Sit with experienced mentors who help you take your first steps at your pace.</p>
+              </div>
+            </div>
+
+            <div class="hero-ctas" style="margin-bottom: 0;">
+              <a href="https://lu.ma/borderlands-code-builders" target="_blank" rel="noopener" class="btn btn-primary">
+                RSVP Free on Luma ↗
+              </a>
+              <button type="button" id="downloadIcsBtn" class="btn btn-secondary">
+                Download Calendar Invite (.ics)
+              </button>
+              <a
+                href="https://maps.google.com/?q=Hardman+and+Jacobs+Undergraduate+Learning+Center+2902+McFie+Circle+Las+Cruces+NM"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-secondary"
+              >
+                Campus Map Pin ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 3-Node Corridor Map -->
+    <section id="corridor">
+      <div class="container">
+        <div class="section-eyebrow" data-i18n="map_eyebrow">Three Cities · One Corridor · Honest Scale</div>
+        <h2 class="section-title" data-i18n="map_heading">Three Dots on the Map. One Lit Today.</h2>
+        <p class="section-desc" data-i18n="map_desc">
+          We run online and asynchronously across the entire Paso del Norte region right now, and host in-person table sessions in cities with active local stewards. Click any city node below.
+        </p>
+
+        <div class="corridor-grid">
+          <div class="map-card">
+            <svg viewBox="0 0 620 380" class="corridor-svg" role="img" aria-label="Borderlands 3-city network map">
+              <!-- Subtle Rio Grande / I-25 / I-10 corridor path -->
+              <path
+                d="M 155 48 Q 168 115 190 165 L 350 245 L 455 318"
+                fill="none"
+                stroke="rgba(148, 163, 184, 0.22)"
+                stroke-width="2"
+                stroke-dasharray="4 7"
+              />
+              <!-- Active connection LC -> EP -->
+              <line x1="190" y1="165" x2="350" y2="245" stroke="rgba(242, 108, 39, 0.55)" stroke-width="2.5" stroke-dasharray="8 7" />
+              <!-- Future connection EP -> CJZ -->
+              <line x1="350" y1="245" x2="455" y2="318" stroke="rgba(148, 163, 184, 0.42)" stroke-width="2.2" stroke-dasharray="6 7" />
+
+              <!-- Sister Node North: ABQ -->
+              <g opacity="0.78">
+                <circle cx="155" cy="48" r="6" fill="#34d399" />
+                <text x="172" y="45" fill="#b3becf" font-size="12" font-family="monospace" font-weight="bold">CLAUDE CODE ABQ</text>
+                <text x="172" y="60" fill="#7c899e" font-size="10.5" font-family="monospace">Sister Node · Linked via ChileSec Slack</text>
+              </g>
+
+              <!-- Node 1: Las Cruces (Lit) -->
+              <g class="svg-node-group" data-select-node="lc">
+                <circle cx="190" cy="165" r="34" fill="rgba(242, 108, 39, 0.18)" />
+                <circle cx="190" cy="165" r="21" fill="none" stroke="#f26c27" stroke-width="2" />
+                <circle cx="190" cy="165" r="11" fill="#f26c27" />
+                <circle cx="190" cy="165" r="4.5" fill="#fff5e8" />
+                <text x="224" y="160" fill="#ffffff" font-size="17" font-weight="800">LAS CRUCES</text>
+                <text x="224" y="180" fill="#34d399" font-size="12" font-family="monospace" font-weight="bold">● LIVE NODE · NMSU</text>
+              </g>
+
+              <!-- Node 2: El Paso (Future) -->
+              <g class="svg-node-group" data-select-node="ep">
+                <circle cx="350" cy="245" r="15" fill="#12161e" stroke="#8a99ad" stroke-width="2" stroke-dasharray="5 4" />
+                <circle cx="350" cy="245" r="3.5" fill="#8a99ad" />
+                <text x="376" y="241" fill="#9fb0c7" font-size="15.5" font-weight="700">EL PASO</text>
+                <text x="376" y="259" fill="#7c899e" font-size="11.5" font-family="monospace">◌ FUTURE IN-PERSON NODE</text>
+              </g>
+
+              <!-- Node 3: Ciudad Juárez (Future) -->
+              <g class="svg-node-group" data-select-node="cjz">
+                <circle cx="455" cy="318" r="15" fill="#12161e" stroke="#8a99ad" stroke-width="2" stroke-dasharray="5 4" />
+                <circle cx="455" cy="318" r="3.5" fill="#8a99ad" />
+                <text x="430" y="355" text-anchor="middle" fill="#9fb0c7" font-size="15.5" font-weight="700">CIUDAD JUÁREZ</text>
+                <text x="430" y="371" text-anchor="middle" fill="#7c899e" font-size="11.5" font-family="monospace">◌ FUTURE IN-PERSON NODE</text>
+              </g>
+            </svg>
+            <div class="map-caption">
+              <span>Async &amp; virtual sessions span all 3 cities today.</span>
+              <span>Click a node to inspect status →</span>
+            </div>
+          </div>
+
+          <div class="node-detail-card" id="nodeDetailPanel" aria-live="polite">
+            <div>
+              <div class="node-tabs" role="tablist">
+                <button type="button" class="node-tab active" data-select-node="lc">
+                  <span class="dot-live" style="width:8px;height:8px;"></span> Las Cruces
+                </button>
+                <button type="button" class="node-tab" data-select-node="ep">
+                  <span class="dot-future" style="width:8px;height:8px;"></span> El Paso
+                </button>
+                <button type="button" class="node-tab" data-select-node="cjz">
+                  <span class="dot-future" style="width:8px;height:8px;"></span> Cd. Juárez
+                </button>
+              </div>
+
+              <div id="nodeBadge" class="status-badge live">● ACTIVE NODE</div>
+              <h3 id="nodeTitle">Las Cruces, New Mexico</h3>
+              <p id="nodeSummary">
+                Dot #1 is live. Hosted by NMCITRA.org with in-person how-to sessions on the NMSU campus plus ongoing virtual and asynchronous collaboration in ChileSec Slack.
+              </p>
+              <ul class="node-checklist" id="nodeBullets">
+                <li>Kickoff: Wed, Jan 6, 2027 (4:00–6:00 PM) at NMSU Hardman &amp; Jacobs Room 206</li>
+                <li>Open to NMSU &amp; DACC students, working developers, founders, and curious beginners</li>
+                <li>Bridged directly with Claude Code ABQ via ChileSec Community Slack</li>
+              </ul>
+            </div>
+
+            <div>
+              <a
+                id="nodeCta"
+                href="https://lu.ma/borderlands-code-builders"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-primary"
+                style="width: 100%;"
+              >
+                RSVP for Las Cruces Session #01 ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Any AI Tool — Plain English -->
+    <section id="tools">
+      <div class="container">
+        <div class="section-eyebrow" data-i18n="tools_eyebrow">Zero Vendor Allegiance · Plain English</div>
+        <h2 class="section-title" data-i18n="tools_heading">What "Any AI Tool" Means in Practice</h2>
+        <p class="section-desc" data-i18n="tools_desc">
+          AI tools change every month, so locking a community to one company shuts people out. Bring whichever tool fits your budget and comfort level, and compare notes openly.
+        </p>
+
+        <div class="cards-4">
+          <article class="tool-card">
+            <div>
+              <div class="tool-level">Great for Day 1 Beginners</div>
+              <h3>Chat &amp; Browser Builders</h3>
+              <p>
+                Describe an idea in plain English or Spanish and turn it into a working prototype, script, or spreadsheet automation right in your web browser.
+              </p>
+            </div>
+            <div class="tool-examples">Claude · ChatGPT · Gemini · Bolt · v0 · Lovable</div>
+          </article>
+
+          <article class="tool-card">
+            <div>
+              <div class="tool-level">Everyday Project Builders</div>
+              <h3>AI Code Editors</h3>
+              <p>
+                Code editors that read your project files, explain unfamiliar code line by line, suggest fixes, and help you build full web or mobile apps.
+              </p>
+            </div>
+            <div class="tool-examples">Cursor · Windsurf · VS Code + Copilot</div>
+          </article>
+
+          <article class="tool-card">
+            <div>
+              <div class="tool-level">Multi-File &amp; Autonomous</div>
+              <h3>Coding Agents</h3>
+              <p>
+                Assistants that plan tasks, edit multiple files, run tests, and troubleshoot bugs alongside you while you steer architecture and review changes.
+              </p>
+            </div>
+            <div class="tool-examples">Claude Code · Antigravity · OpenAI Codex · Aider</div>
+          </article>
+
+          <article class="tool-card">
+            <div>
+              <div class="tool-level">Private &amp; Offline</div>
+              <h3>Local Open Models</h3>
+              <p>
+                Run free open-weights AI models directly on your own laptop with zero monthly subscriptions and sensitive data kept off external servers.
+              </p>
+            </div>
+            <div class="tool-examples">Ollama · LM Studio · Qwen Coder · Llama · DeepSeek</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Async + Virtual + In-Person Rhythm -->
+    <section id="slack">
+      <div class="container">
+        <div class="section-eyebrow" data-i18n="rhythm_eyebrow">Async by Default · In-Person When Lit</div>
+        <h2 class="section-title" data-i18n="rhythm_heading">Built Across ChileSec Slack &amp; Local Tables</h2>
+        <p class="section-desc" data-i18n="rhythm_desc">
+          Nobody gets shut out by an I-10 night drive or a wait at the international bridge. Most of our learning happens asynchronously all month, backed by virtual calls and local meetups.
+        </p>
+
+        <div class="cards-3">
+          <div class="gear-card">
+            <div class="gear-num">01 · DAILY ASYNC WORKBENCH</div>
+            <h3>ChileSec Community Slack</h3>
+            <p>
+              Our home hallway lives inside ChileSec's established New Mexico tech and security Slack, linking us directly with Marty Bonacci's <strong>Claude Code ABQ</strong> community. Drop 2-minute screen recordings, ask beginner questions, and trade reusable prompts on your own schedule.
+            </p>
+          </div>
+
+          <div class="gear-card">
+            <div class="gear-num">02 · CORRIDOR SCREEN-SHARES</div>
+            <h3>Virtual How-To Sessions</h3>
+            <p>
+              Periodic virtual sessions bring builders from Las Cruces, El Paso, Ciudad Juárez, and Albuquerque onto one screen. Watch two or three people solve the same messy problem in different AI tools and ask live questions.
+            </p>
+          </div>
+
+          <div class="gear-card">
+            <div class="gear-num">03 · LOCAL CAMPUS &amp; COMMUNITY TABLES</div>
+            <h3>In-Person Build Nights</h3>
+            <p>
+              Not every session is virtual. In lit cities like <strong>Las Cruces</strong> (starting Jan 6 at NMSU Hardman &amp; Jacobs Room 206), we sit around real tables, help newcomers ship their first project, and build tools for local nonprofits and students.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hosted by NMCITRA.org -->
+    <section id="host" style="border-bottom: none;">
+      <div class="container">
+        <div class="steward-box">
+          <div>
+            <div class="section-eyebrow">About the Host</div>
+            <h2>Hosted by NMCITRA.org</h2>
+            <p>
+              <strong>Borderlands Code Builders</strong> is hosted by the <strong>New Mexico Cyber Intelligence &amp; Threat Response Alliance (<a href="https://nmcitra.org" target="_blank" rel="noopener" style="color: var(--orange); text-decoration: underline;">NMCITRA.org</a>)</strong> as part of our 501(c)(3) community and workforce development mission.
+            </p>
+            <p style="margin-bottom: 0;">
+              Fast AI coding only helps our region if people also learn how to verify outputs, protect credentials, and build trustworthy software. As a neutral nonprofit hub, NMCITRA supports vendor-neutral skill building across students, educators, small businesses, public agencies, and career practitioners.
+            </p>
+          </div>
+          <div class="steward-links">
+            <a href="https://lu.ma/borderlands-code-builders" target="_blank" rel="noopener" class="btn btn-primary">
+              View Events &amp; RSVP on Luma ↗
+            </a>
+            <a href="https://nmcitra.org" target="_blank" rel="noopener" class="btn btn-secondary">
+              Visit NMCITRA.org ↗
+            </a>
+            <a href="mailto:cperkins@nmcitra.org?subject=Borderlands%20Code%20Builders%20%E2%80%94%20ChileSec%20Slack%20%2F%20City%20Node" class="btn btn-secondary">
+              Request Slack Invite / Co-Host a Node
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Borderlands Code Builders</strong> · Hosted by <a href="https://nmcitra.org" target="_blank" rel="noopener" style="color: #fff;">NMCITRA.org</a> (501(c)(3)) · Las Cruces · El Paso · Ciudad Juárez
+      </div>
+      <div class="footer-links">
+        <a href="https://lu.ma/borderlands-code-builders" target="_blank" rel="noopener">Luma Calendar</a>
+        <a href="https://nmcitra.org" target="_blank" rel="noopener">NMCITRA.org</a>
+        <a href="https://claudeabq.dev" target="_blank" rel="noopener">Claude Code ABQ</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

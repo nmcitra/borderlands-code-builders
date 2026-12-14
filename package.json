@@ -1,0 +1,16 @@
+{
+  "name": "borderlands-code-builders",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Borderlands Code Builders — Hosted by NMCITRA.org. Build real projects with any AI tool across Las Cruces, El Paso, and Ciudad Juárez.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nmcitra/borderlands-code-builders.git"
+  },
+  "author": "NMCITRA.org (New Mexico Cyber Intelligence & Threat Response Alliance)",
+  "license": "MIT",
+  "scripts": {
+    "dev": "python3 -m http.server 3000",
+    "verify": "node scripts/verify.mjs"
+  }
+}
