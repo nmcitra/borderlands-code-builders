@@ -17,16 +17,16 @@ const I18N = {
     s1_card_title: "Build Real Projects with Any AI Tool",
     tools_eyebrow: "Any AI Tool · All Levels",
     tools_heading: "Bring Whatever You Build With",
-    compact_title: "Local Tables + Year-Round ChileSec Slack",
+    compact_title: "Local Tables + Shared GitHub Hub",
     compact_desc:
-      "Hands-on campus sessions backed by daily tips and how-to threads in the ChileSec Slack alongside sister group Claude Code ABQ. Your Slack invite arrives automatically when you RSVP on Luma.",
+      "Hands-on campus sessions backed by shared notes, starter kits, and demo proposals on GitHub alongside sister group Claude Code ABQ. Our local chat invite is shared in person during meetups.",
     about_eyebrow: "About",
     about_heading: "Honest Building, Zero Vendor Lock-In",
     about_body:
       "Borderlands Code Builders brings students, working developers, small-business owners, and curious newcomers around the same table to share what actually works with AI tools and what breaks. No slideware, no sales pitches, and no loyalty to a single company's tool.",
     loc_title: "Locations & Regional Chapters",
     loc_lead:
-      "Online collaboration spans the entire Borderlands today in the ChileSec Slack, with in-person tables hosted wherever local co-organizers are active."
+      "Online collaboration spans the entire Borderlands today through our GitHub hub and virtual sessions, with in-person tables hosted wherever local co-organizers are active."
   },
   es: {
     status_text: "Próxima reunión: 6 de ene. de 2027",
@@ -44,16 +44,16 @@ const I18N = {
     s1_card_title: "Construye Proyectos Reales con Cualquier Herramienta de IA",
     tools_eyebrow: "Cualquier Herramienta de IA · Todos los Niveles",
     tools_heading: "Trae la Herramienta con la que Construyes",
-    compact_title: "Mesas Locales + Slack de ChileSec Todo el Año",
+    compact_title: "Mesas Locales + Repositorio en GitHub",
     compact_desc:
-      "Sesiones prácticas en el campus combinadas con hilos diarios de consejos en el Slack de ChileSec junto a Claude Code ABQ. Recibirás la invitación a Slack automáticamente al registrarte en Luma.",
+      "Sesiones prácticas en el campus combinadas con guías, demos y consejos abiertos en GitHub junto a Claude Code ABQ. La invitación al chat local se comparte en persona durante las reuniones.",
     about_eyebrow: "Acerca de",
     about_heading: "Práctica Honesta, Sin Ataduras a Una Marca",
     about_body:
       "Borderlands Code Builders reúne a estudiantes, desarrolladores, emprendedores y personas curiosas en la misma mesa para compartir lo que realmente funciona con herramientas de IA y lo que falla. Sin ventas ni compromiso con una sola empresa.",
     loc_title: "Ubicaciones y Capítulos Regionales",
     loc_lead:
-      "La colaboración en línea abarca toda la región fronteriza hoy en el Slack de ChileSec, con mesas presenciales donde hay co-organizadores locales activos."
+      "La colaboración en línea abarca toda la región fronteriza hoy mediante nuestro repositorio en GitHub y sesiones virtuales, con mesas presenciales donde hay co-organizadores locales activos."
   }
 };
 

@@ -235,6 +235,16 @@ if (homeHtml.includes("Ciudad Juárez") || homeHtml.includes("Three Dots on the 
 if (homeHtml.toLowerCase().includes("workforce") || locHtml.toLowerCase().includes("workforce")) {
   fail("Found removed workforce initiative phrasing in public site HTML");
 }
+for (const [label, txt] of [
+  ["site/index.html", homeHtml],
+  ["site/locations.html", locHtml],
+  ["site/app.js", js],
+  ["site/styles.css", css],
+  ["site/llms.txt", llms]
+]) {
+  if (/chilesec/i.test(txt)) fail(`ChileSec Slack mention must stay off public website surface: ${label}`);
+  if (/marty/i.test(txt)) fail(`Removed third-party personal name found in ${label}`);
+}
 for (const rel of requiredFiles.filter((f) => /\.(md|html|css|js|yml|json|txt|xml|svg)$/.test(f))) {
   const txt = fs.readFileSync(path.join(root, rel), "utf8");
   if (txt.includes("join.slack.com")) {

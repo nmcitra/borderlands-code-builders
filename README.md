@@ -21,7 +21,7 @@ We meet in person on the **NMSU campus in Las Cruces** and collaborate year-roun
 | :--- | :--- | :--- | :--- | :--- |
 | **[Session #01](sessions/2027-01-06-session-01/)** | **Wed, Jan 6, 2027**<br>4:00 – 6:00 PM MST | **NMSU Main Campus**<br>Hardman & Jacobs Undergraduate Learning Center, Room 206<br>*(2902 McFie Circle, Las Cruces, NM 88003)* | Build Real Projects with Any AI Tool: tips, side-by-side comparisons, safe building habits, and beginner help | **[RSVP Free ↗](https://lu.ma/pgav3n52)** |
 
-> **Joining ChileSec Slack:** To keep spam bots out of our community workspace, we deliver the ChileSec Slack invite link automatically in your Luma RSVP confirmation email.
+> **Joining ChileSec Slack:** Our ChileSec Community Slack invite is shared directly with attendees during meetups.
 
 ---
 

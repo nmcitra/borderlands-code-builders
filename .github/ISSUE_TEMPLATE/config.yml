@@ -2,7 +2,7 @@ blank_issues_enabled: true
 contact_links:
   - name: "RSVP for Upcoming Meetups on Luma"
     url: "https://lu.ma/borderlands-code-builders"
-    about: "Register for free Las Cruces & virtual sessions (includes automatic ChileSec Slack onboarding)."
+    about: "Register for free Las Cruces & virtual sessions."
   - name: "Official Website"
     url: "https://borderlandscode.org"
     about: "Guides, schedule, and NMCITRA.org host details."
