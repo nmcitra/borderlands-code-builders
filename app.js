@@ -1,6 +1,7 @@
 // Configuration: swap SLACK_INVITE_URL anytime if you want a direct public ChileSec invite link.
 const CONFIG = {
   lumaUrl: "https://lu.ma/borderlands-code-builders",
+  session01Url: "https://lu.ma/pgav3n52",
   nmcitraUrl: "https://nmcitra.org",
   cohostMailto:
     "mailto:cperkins@nmcitra.org?subject=Light%20Up%20a%20Borderlands%20Code%20Builders%20Node"
@@ -20,7 +21,7 @@ const NODE_DATA = {
         "Connected north to sister community Claude Code ABQ inside ChileSec Slack"
       ],
       ctaText: "RSVP for Las Cruces Session #01 ↗",
-      ctaHref: CONFIG.lumaUrl
+      ctaHref: CONFIG.session01Url
     },
     ep: {
       badgeClass: "status-badge future",
@@ -64,7 +65,7 @@ const NODE_DATA = {
         "Conectado con nuestra comunidad hermana Claude Code ABQ en ChileSec Slack"
       ],
       ctaText: "Confirmar asistencia en Luma ↗",
-      ctaHref: CONFIG.lumaUrl
+      ctaHref: CONFIG.session01Url
     },
     ep: {
       badgeClass: "status-badge future",
@@ -216,8 +217,8 @@ function downloadSession01Ics() {
     "DTEND:20270107T010000Z",
     "SUMMARY:Borderlands Code Builders #01: Build Real Projects with Any AI Tool",
     "LOCATION:NMSU Hardman & Jacobs Building Room 206\\, 2902 McFie Circle\\, Las Cruces\\, NM 88003",
-    "DESCRIPTION:Hosted by NMCITRA.org. Tips\\, tricks\\, and practical how-tos for building with any AI tool — beginners to advanced. RSVP & updates: https://lu.ma/borderlands-code-builders",
-    "URL:https://lu.ma/borderlands-code-builders",
+    "DESCRIPTION:Hosted by NMCITRA.org. Tips\\, tricks\\, and practical how-tos for building with any AI tool — beginners to advanced. RSVP & updates: https://lu.ma/pgav3n52",
+    "URL:https://lu.ma/pgav3n52",
     "END:VEVENT",
     "END:VCALENDAR"
   ].join("\r\n");

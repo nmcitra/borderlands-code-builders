@@ -19,6 +19,7 @@ Neighbors trading tips, tricks, and practical how-tos for building real projects
 
 ## Official Links
 - **Website:** https://borderlandscode.org
+- **Session #01 Direct RSVP:** https://lu.ma/pgav3n52
 - **Events & RSVP Calendar:** https://lu.ma/borderlands-code-builders
 - **Host Organization:** https://nmcitra.org
 - **Async Community Hallway:** ChileSec Community Slack
